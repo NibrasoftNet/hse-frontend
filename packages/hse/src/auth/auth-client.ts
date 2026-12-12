@@ -1,12 +1,12 @@
-import { createAuthClient } from 'better-auth/client';
-import { organizationClient } from 'better-auth/client/plugins';
+import { createAuthClient } from "better-auth/client"
+import { organizationClient } from "better-auth/client/plugins"
 import {
   organizationAccessControl,
   organizationRoles,
   PERMISSIONS,
   type AppPermissions,
   type Workspace,
-} from './permissions';
+} from "./permissions"
 
 /**
  * The Better Auth client, configured with the same organization access
@@ -17,19 +17,23 @@ import {
  * organization plugin rather than through role-name comparisons in the UI.
  */
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5020',
+  baseURL:
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL ??
+    process.env.NEXT_PUBLIC_API_URL ??
+    "http://localhost:5020",
   plugins: [
     organizationClient({
       ac: organizationAccessControl,
       roles: organizationRoles,
     }),
   ],
-});
+})
 
-const checkRolePermission = authClient.organization.checkRolePermission as (data: {
-  role: string;
-  permissions: AppPermissions;
-}) => boolean;
+const checkRolePermission = authClient.organization
+  .checkRolePermission as (data: {
+  role: string
+  permissions: AppPermissions
+}) => boolean
 
 /**
  * Whether a member role grants a permission.
@@ -41,10 +45,10 @@ const checkRolePermission = authClient.organization.checkRolePermission as (data
  */
 export function roleHasPermission(
   role: string | null | undefined,
-  permissions: AppPermissions,
+  permissions: AppPermissions
 ): boolean {
-  if (!role) return false;
-  return checkRolePermission({ role, permissions });
+  if (!role) return false
+  return checkRolePermission({ role, permissions })
 }
 
 /**
@@ -55,12 +59,12 @@ export function roleHasPermission(
  * workflow by a second role.
  */
 export function workspaceForRole(
-  role: string | null | undefined,
+  role: string | null | undefined
 ): Workspace | undefined {
-  if (roleHasPermission(role, PERMISSIONS.adminWorkspace)) return 'admin';
-  if (roleHasPermission(role, PERMISSIONS.clientWorkspace)) return 'client';
+  if (roleHasPermission(role, PERMISSIONS.adminWorkspace)) return "admin"
+  if (roleHasPermission(role, PERMISSIONS.clientWorkspace)) return "client"
   if (roleHasPermission(role, PERMISSIONS.contractorWorkspace)) {
-    return 'contractor';
+    return "contractor"
   }
-  return undefined;
+  return undefined
 }

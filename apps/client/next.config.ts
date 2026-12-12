@@ -1,4 +1,4 @@
-import "../../packages/ui/src/lib/firebase/env"
+import "../../packages/ui/src/lib/env"
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {

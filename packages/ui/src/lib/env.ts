@@ -2,9 +2,15 @@ import { createEnv } from "@t3-oss/env-nextjs"
 import { z } from "zod"
 
 const optionalFirebaseValue = z.string().min(1).optional()
+const optionalUrl = z.string().url().optional()
 
-export const firebaseEnv = createEnv({
+export const env = createEnv({
   client: {
+    NEXT_PUBLIC_API_URL: optionalUrl,
+    NEXT_PUBLIC_BETTER_AUTH_URL: optionalUrl,
+    NEXT_PUBLIC_CLIENT_URL: optionalUrl,
+    NEXT_PUBLIC_SUPER_ADMIN_URL: optionalUrl,
+    NEXT_PUBLIC_CONTRACTOR_URL: optionalUrl,
     NEXT_PUBLIC_FIREBASE_API_KEY: optionalFirebaseValue,
     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: optionalFirebaseValue,
     NEXT_PUBLIC_FIREBASE_PROJECT_ID: optionalFirebaseValue,
@@ -21,6 +27,11 @@ export const firebaseEnv = createEnv({
       .optional(),
   },
   runtimeEnv: {
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+    NEXT_PUBLIC_BETTER_AUTH_URL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
+    NEXT_PUBLIC_CLIENT_URL: process.env.NEXT_PUBLIC_CLIENT_URL,
+    NEXT_PUBLIC_SUPER_ADMIN_URL: process.env.NEXT_PUBLIC_SUPER_ADMIN_URL,
+    NEXT_PUBLIC_CONTRACTOR_URL: process.env.NEXT_PUBLIC_CONTRACTOR_URL,
     NEXT_PUBLIC_FIREBASE_API_KEY: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN:
       process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
