@@ -199,7 +199,7 @@ const useFcmToken = (userId: string | null) => {
 
       const notification = new Notification(title, {
         body,
-        icon: "/notification-icon.svg",
+        icon: "/notification-icon.png",
         data: link ? { url: link } : undefined,
       })
       notification.onclick = (event) => {
