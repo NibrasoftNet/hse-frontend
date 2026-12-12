@@ -18,6 +18,7 @@ messaging.onBackgroundMessage((payload) => {
 
   return self.registration.showNotification(title, {
     body,
+    icon: "/notification-icon.svg",
     data: { deepLink },
   })
 })

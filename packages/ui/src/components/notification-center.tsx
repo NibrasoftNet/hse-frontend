@@ -35,8 +35,8 @@ export type NotificationCenterProps = {
   /**
    * The route of the workspace the notifications belong to.
    *
-   * The backend stores a workspace-relative link, so the tenant segment of
-   * the application is added before the user follows it.
+   * Some notifications already include the tenant segment, so it is only
+   * added to workspace-relative links.
    */
   basePath?: string
 }
@@ -50,6 +50,21 @@ function formatMoment(value: string | Date | undefined) {
   if (Number.isNaN(date.getTime())) return "—"
 
   return date.toLocaleString()
+}
+
+function notificationHref(basePath: string, deepLink: string): string {
+  const link = deepLink.startsWith("/") ? deepLink : `/${deepLink}`
+  const tenantPath = `/${basePath.split("/").filter(Boolean).join("/")}`
+
+  if (
+    tenantPath === "/" ||
+    link === tenantPath ||
+    link.startsWith(`${tenantPath}/`)
+  ) {
+    return link
+  }
+
+  return `${tenantPath}${link}`
 }
 
 /**
@@ -73,7 +88,7 @@ export function NotificationCenter({ basePath = "" }: NotificationCenterProps) {
 
     try {
       await markRead.mutateAsync({ id })
-      router.push(`${basePath}${deepLink}`)
+      router.push(notificationHref(basePath, deepLink))
     } catch (failure) {
       toast.error(
         "The notification could not be opened.",

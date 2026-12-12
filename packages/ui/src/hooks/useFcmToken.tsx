@@ -1,6 +1,7 @@
 "use client"
 
 import type { Unsubscribe } from "firebase/messaging"
+import { BellRingingIcon } from "@phosphor-icons/react"
 import { usePathname, useRouter } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -52,13 +53,14 @@ const useFcmToken = (userId: string | null) => {
   const router = useRouter()
   const pathname = usePathname()
   const [notificationPermissionStatus, setNotificationPermissionStatus] =
-    useState<NotificationPermission | "unsupported" | null>(null)
+    useState<NotificationPermission | "unsupported" | "unconfigured" | null>(
+      null
+    )
   const [isLoading, setIsLoading] = useState(false)
   const { token, setToken } = useNotificationTokenStore()
   const isLoadingRef = useRef(false)
   const registeredToken = useRef<{ userId: string; token: string } | null>(null)
   const activeUserId = useRef(userId)
-  const permissionPrompted = useRef(new Set<string>())
   const { mutateAsync: registerDeviceToken } =
     useRegisterNotificationDeviceToken()
   const { mutateAsync: removeDeviceToken } = useRemoveNotificationDeviceToken()
@@ -71,7 +73,7 @@ const useFcmToken = (userId: string | null) => {
         return null
       }
       if (!hasFirebaseConfiguration()) {
-        setNotificationPermissionStatus("unsupported")
+        setNotificationPermissionStatus("unconfigured")
         return null
       }
 
@@ -133,29 +135,18 @@ const useFcmToken = (userId: string | null) => {
       registeredToken.current = null
       setToken(null)
     }
-    if (!hasFirebaseConfiguration()) {
+    if (!("Notification" in window)) {
       setNotificationPermissionStatus("unsupported")
       return
     }
-    if (!("Notification" in window)) {
-      setNotificationPermissionStatus("unsupported")
+    if (!hasFirebaseConfiguration()) {
+      setNotificationPermissionStatus("unconfigured")
       return
     }
 
     setNotificationPermissionStatus(Notification.permission)
     if (Notification.permission === "granted") {
       void loadToken()
-    } else if (Notification.permission === "default") {
-      const storageKey = `qafco-hse:fcm-permission-requested:${userId}`
-      let alreadyPrompted = permissionPrompted.current.has(userId)
-      try {
-        alreadyPrompted ||= localStorage.getItem(storageKey) === "true"
-        if (!alreadyPrompted) localStorage.setItem(storageKey, "true")
-      } catch {
-        // The in-memory guard still prevents repeated prompts during this session.
-      }
-      permissionPrompted.current.add(userId)
-      if (!alreadyPrompted) void loadToken(true)
     }
   }, [loadToken, removeDeviceToken, setToken, token, userId])
 
@@ -176,20 +167,39 @@ const useFcmToken = (userId: string | null) => {
           payload.data?.link,
         pathname ?? "/"
       )
+      const foregroundToastOptions = {
+        description: body,
+        icon: (
+          <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <BellRingingIcon
+              className="size-5"
+              weight="fill"
+              aria-hidden="true"
+            />
+          </span>
+        ),
+        className: "border-l-4",
+        style: {
+          borderLeftColor: "var(--primary)",
+          background:
+            "color-mix(in srgb, var(--popover) 92%, var(--primary) 8%)",
+        },
+      }
       if (link) {
         toast.info(title, {
-          description: body,
+          ...foregroundToastOptions,
           action: {
             label: "Open",
             onClick: () => router.push(link),
           },
         })
       } else {
-        toast.info(`${title}: ${body}`)
+        toast.info(title, foregroundToastOptions)
       }
 
       const notification = new Notification(title, {
         body,
+        icon: "/notification-icon.svg",
         data: link ? { url: link } : undefined,
       })
       notification.onclick = (event) => {
