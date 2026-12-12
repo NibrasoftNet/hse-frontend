@@ -26,7 +26,6 @@ dist
 
 # misc
 .DS_Store
-*.pem
 
 # debug
 npm-debug.log*
@@ -34,8 +33,45 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files (commit only the secret-free examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.example.*
+!.env.sample
+!.env.template
+
+# per-project env files (apps/* and packages/*)
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
+!apps/*/.env.sample
+!apps/*/.env.template
+packages/*/.env
+packages/*/.env.*
+!packages/*/.env.example
+!packages/*/.env.sample
+!packages/*/.env.template
+
+# secrets & credentials
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+.secrets
+.secrets.*
+credentials.json
+*service-account*.json
+.runtimeconfig.json
+
+# firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
 
 # vercel
 .vercel
@@ -43,3 +79,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Playwright
+test-results/
+playwright-report/

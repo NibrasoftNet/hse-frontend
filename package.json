@@ -7,9 +7,12 @@
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "turbo format",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "test:e2e": "turbo test:e2e"
   },
   "devDependencies": {
+    "@workspace/api-client": "workspace:*",
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "prettier": "^3.10.1",
@@ -20,5 +23,13 @@
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-table": "^9.3.1",
+    "react-error-boundary": "^6.1.6",
+    "zod": "^4.6.7"
   }
 }

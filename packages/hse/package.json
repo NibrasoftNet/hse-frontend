@@ -1,0 +1,52 @@
+{
+  "name": "@workspace/hse",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "@workspace/api-client": "workspace:*",
+    "better-auth": "^1.7.29",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "eslint": "^10",
+    "typescript": "^5"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api.ts",
+    "./api-errors": "./src/api-errors.ts",
+    "./auth-service": "./src/auth/auth-service.ts",
+    "./auth-context": "./src/auth/auth-context.tsx",
+    "./auth-client": "./src/auth/auth-client.ts",
+    "./profile-service": "./src/auth/profile-service.ts",
+    "./permissions": "./src/auth/permissions.ts",
+    "./use-permissions": "./src/use-permissions.ts",
+    "./admin-service": "./src/admin-service.ts",
+    "./admin-master-data-service": "./src/admin-master-data-service.ts",
+    "./mutation": "./src/mutation.ts",
+    "./notifications-service": "./src/notifications-service.ts",
+    "./query-provider": "./src/query-provider.tsx",
+    "./finding-status": "./src/findings/finding-status.ts",
+    "./finding-types": "./src/findings/finding-types.ts",
+    "./finding-adapter": "./src/findings/finding-adapter.ts",
+    "./master-data-service": "./src/master-data-service.ts",
+    "./use-master-data": "./src/use-master-data.ts",
+    "./findings-service": "./src/findings/findings-service.ts",
+    "./use-findings": "./src/use-findings.ts",
+    "./files-service": "./src/files-service.ts",
+    "./users-service": "./src/users-service.ts"
+  }
+}

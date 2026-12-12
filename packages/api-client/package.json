@@ -1,0 +1,21 @@
+{
+  "name": "@workspace/api-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "openapi-ts && node scripts/strip-js-extensions.mjs"
+  },
+  "exports": {
+    ".": "./src/client/index.ts",
+    "./client": "./src/client/client.gen.ts",
+    "./tanstack": "./src/client/@tanstack/react-query.gen.ts",
+    "./schemas": "./src/client/schemas.gen.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0"
+  }
+}
