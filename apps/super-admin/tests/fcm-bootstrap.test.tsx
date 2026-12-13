@@ -66,6 +66,7 @@ describe("FcmBootstrap", () => {
       "border-destructive/30",
       "bg-destructive/5"
     )
+    expect(screen.getByRole("status").querySelector("svg")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument()
   })
 
