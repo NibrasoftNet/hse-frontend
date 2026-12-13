@@ -36,6 +36,7 @@ import {
   AlertDialogTitle,
 } from "@workspace/ui/components/alert-dialog"
 import { Wizard, type WizardStep } from "@workspace/ui/components/wizard"
+import { FileDropZone, FileType } from "@workspace/ui/components/file-drop-zone"
 import { RichTextEditor } from "./rich-text-editor"
 import {
   isoToSiteDate,
@@ -1098,32 +1099,22 @@ export function FindingForm({
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-2">
-                <Label htmlFor="finding-evidence">Evidence files</Label>
-                <input
-                  id="finding-evidence"
-                  type="file"
-                  multiple
-                  disabled={readOnly}
-                  accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
-                  onChange={(event) =>
-                    setFiles(Array.from(event.target.files ?? []))
-                  }
-                  className="w-full rounded-none border border-input text-sm file:mr-3 file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-sm file:font-medium"
-                />
-                <p className="text-xs text-muted-foreground">
-                  Images, PDF, and Office documents up to 20 MB. Evidence can
-                  also be added from the finding details screen after the record
-                  exists.
-                </p>
-                {files.length > 0 ? (
-                  <ul className="list-disc pl-5 text-xs text-muted-foreground">
-                    {files.map((file) => (
-                      <li key={file.name}>{file.name}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
+              <FileDropZone
+                title="Evidence files"
+                description="Images, PDF, and Office documents. Evidence can also be added from the finding details screen after the record exists."
+                maxFileNumber={10}
+                maxFileSize={5 * 1024 * 1024}
+                fileTypes={[
+                  FileType.IMAGE,
+                  FileType.PDF,
+                  FileType.WORD,
+                  FileType.EXCEL,
+                  FileType.POWERPOINT,
+                ]}
+                files={files}
+                onFilesChange={setFiles}
+                disabled={readOnly}
+              />
             </CardContent>
           </Card>
         ) : null}
@@ -1254,7 +1245,9 @@ export function FindingForm({
                 ) : (
                   <ul className="list-disc pl-5 text-sm text-muted-foreground">
                     {files.map((file) => (
-                      <li key={file.name}>{file.name}</li>
+                      <li key={`${file.name}-${file.size}-${file.lastModified}`}>
+                        {file.name}
+                      </li>
                     ))}
                   </ul>
                 )}
