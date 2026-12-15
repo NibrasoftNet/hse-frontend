@@ -10,6 +10,7 @@ import { EvidenceManager } from "@workspace/ui/components/finding/evidence-manag
 import { ResponseRevisions } from "@workspace/ui/components/finding/response-revisions"
 import { FlowTracePanel } from "@workspace/ui/components/finding/flow-trace-panel"
 import { TargetHistoryCard } from "@workspace/ui/components/finding/target-history"
+import { OfficialRecordDownloadButton } from "@workspace/ui/components/reports/official-record-download-button"
 import {
   ApprovalDecisionDialog,
   AssignSuperApproverDialog,
@@ -128,6 +129,10 @@ export default function FindingDetailsPage() {
         ) : null}
 
         <div className="flex flex-wrap items-center gap-2 border border-border p-3">
+          <OfficialRecordDownloadButton
+            findingId={finding.id}
+            recordNumber={finding.recordNumber}
+          />
           {canSubmit ? (
             <Button
               size="sm"

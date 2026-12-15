@@ -47,6 +47,10 @@ export type FindingsReportRow = {
   assignmentMode: string
   project: string
   description: string
+  createdAt: string | null
+  closedAt: string | null
+  area: string
+  investigationRequired: boolean
 }
 
 export type FindingsReportDataset = {
@@ -163,5 +167,86 @@ export async function downloadOfficialFindingRecord(
     `/api/v1/reports/findings/${encodeURIComponent(findingId)}/official-record.pdf`,
     { method: "GET" },
     `${recordNumber}-official-record.pdf`
+  )
+}
+
+export type ReportInsightKind =
+  "management-summary" | "executive-dashboard" | "monthly-hse"
+
+export type FindingsInsightsQuery = FindingsReportQuery & {
+  month?: string
+}
+
+export type ReportQueueEntry = {
+  id: string
+  recordNumber: string
+  status: string
+  targetDateTime: string | null
+  daysOpen: number
+  owner: string
+}
+
+export type FindingsInsightsDataset = {
+  kind: ReportInsightKind
+  generatedAt: string
+  timeZone: string
+  period: { from: string | null; to: string | null; label: string }
+  filters: FindingsInsightsQuery
+  kpis: {
+    newFindings: number
+    closed: number
+    open: number
+    overdue: number
+    pendingApproval: number
+    awaitingResponse: number
+    pendingVerification: number
+    extended: number
+    investigationRequired: number
+    closureRate: number
+    averageDaysToClose: number
+  }
+  breakdowns: Record<
+    "status" | "category" | "area" | "contractor",
+    Array<{ label: string; count: number }>
+  >
+  trend: Array<{ period: string; newFindings: number; closed: number }>
+  queues: Record<
+    "pendingApproval" | "awaitingResponse" | "pendingVerification" | "overdue",
+    ReportQueueEntry[]
+  >
+  register: FindingsReportDataset
+}
+
+export async function previewInsightsReport(
+  kind: ReportInsightKind,
+  query: FindingsInsightsQuery
+): Promise<FindingsInsightsDataset> {
+  const response = await fetch(
+    `${apiBase()}/api/v1/reports/insights/${kind}/preview`,
+    {
+      method: "POST",
+      credentials: "include",
+      cache: "no-store",
+      headers: { ...requestHeaders, "Content-Type": "application/json" },
+      body: JSON.stringify(query),
+    }
+  )
+  if (!response.ok) return responseError(response)
+  return unwrap((await response.json()) as FindingsInsightsDataset)
+}
+
+export async function downloadInsightsReport(
+  kind: ReportInsightKind,
+  query: FindingsInsightsQuery,
+  format: FindingsReportFormat
+): Promise<string> {
+  return downloadReport(
+    `/api/v1/reports/insights/${kind}/export`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...query, format }),
+    },
+    `${kind}.${format}`
   )
 }

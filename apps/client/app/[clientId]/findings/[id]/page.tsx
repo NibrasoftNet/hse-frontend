@@ -10,6 +10,7 @@ import { EvidenceManager } from '@workspace/ui/components/finding/evidence-manag
 import { ResponseRevisions } from '@workspace/ui/components/finding/response-revisions';
 import { FlowTracePanel } from '@workspace/ui/components/finding/flow-trace-panel';
 import { ExtensionDecisionDialog } from '@workspace/ui/components/finding/workflow-dialogs';
+import { OfficialRecordDownloadButton } from '@workspace/ui/components/reports/official-record-download-button';
 import { formatSiteDateTime } from '@workspace/ui/lib/site-time';
 import { toFindingRecord } from '@workspace/hse/finding-adapter';
 import { useFinding, useFindingActions } from '@workspace/hse';
@@ -73,6 +74,11 @@ export default function ClientFindingDetailsPage() {
         <FindingActions
           finding={record}
           editHref={`/${params.clientId}/findings/${params.id}/edit`}
+        />
+
+        <OfficialRecordDownloadButton
+          findingId={finding.id}
+          recordNumber={finding.recordNumber}
         />
 
         {isOriginalIssuer && pendingExtension ? (

@@ -10,6 +10,7 @@ import { ResponseRevisions } from '@workspace/ui/components/finding/response-rev
 import { FlowTracePanel } from '@workspace/ui/components/finding/flow-trace-panel';
 import { TargetHistoryCard } from '@workspace/ui/components/finding/target-history';
 import { ExtensionRequestDialog } from '@workspace/ui/components/finding/workflow-dialogs';
+import { OfficialRecordDownloadButton } from '@workspace/ui/components/reports/official-record-download-button';
 import { toFindingRecord } from '@workspace/hse/finding-adapter';
 import { useFinding, useFindingActions } from '@workspace/hse';
 import { errorMessage, mutationError } from '@workspace/hse/api-errors';
@@ -74,6 +75,10 @@ export default function ContractorFindingDetailsPage() {
         ) : null}
 
         <div className="border-border flex flex-wrap items-center gap-2 border p-3">
+          <OfficialRecordDownloadButton
+            findingId={finding.id}
+            recordNumber={finding.recordNumber}
+          />
           {canRespond ? (
             <Link href={responsePath} className="text-sm underline">
               {finding.status === 'VERIFIED_RETURNED'
