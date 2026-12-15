@@ -1,21 +1,35 @@
-'use client';
+"use client"
 
-import { useState } from 'react';
-import { Alert, AlertDescription, AlertTitle } from '@workspace/ui/components/alert';
-import { Button } from '@workspace/ui/components/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@workspace/ui/components/card';
-import { Input } from '@workspace/ui/components/input';
-import { Label } from '@workspace/ui/components/label';
+import { useState } from "react"
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@workspace/ui/components/alert"
+import { Button } from "@workspace/ui/components/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card"
+import { Input } from "@workspace/ui/components/input"
+import { Label } from "@workspace/ui/components/label"
 
 export type SignInFormProps = {
-  onSubmit: (email: string, password: string) => Promise<void>;
-  pending?: boolean;
-  error?: string;
-};
+  onSubmit: (email: string, password: string) => Promise<void>
+  pending?: boolean
+  error?: string
+}
 
-export function SignInForm({ onSubmit, pending = false, error }: SignInFormProps) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export function SignInForm({
+  onSubmit,
+  pending = false,
+  error,
+}: SignInFormProps) {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
   return (
     <Card className="w-full max-w-md border-border shadow-sm">
@@ -29,8 +43,8 @@ export function SignInForm({ onSubmit, pending = false, error }: SignInFormProps
         <form
           className="flex flex-col gap-4"
           onSubmit={async (event) => {
-            event.preventDefault();
-            await onSubmit(email, password);
+            event.preventDefault()
+            await onSubmit(email, password)
           }}
         >
           {error ? (
@@ -53,7 +67,15 @@ export function SignInForm({ onSubmit, pending = false, error }: SignInFormProps
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="password">Password</Label>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password">Password</Label>
+              <a
+                className="text-sm text-primary underline"
+                href="/forgot-password"
+              >
+                Forgot password?
+              </a>
+            </div>
             <Input
               id="password"
               name="password"
@@ -66,10 +88,10 @@ export function SignInForm({ onSubmit, pending = false, error }: SignInFormProps
             />
           </div>
           <Button type="submit" disabled={pending}>
-            {pending ? 'Signing in…' : 'Sign in'}
+            {pending ? "Signing in…" : "Sign in"}
           </Button>
-          <p className="text-muted-foreground text-center text-xs">
-            Received an invitation?{' '}
+          <p className="text-center text-xs text-muted-foreground">
+            Received an invitation?{" "}
             <a className="text-primary underline" href="/accept-invitation">
               Activate your account
             </a>
@@ -77,5 +99,5 @@ export function SignInForm({ onSubmit, pending = false, error }: SignInFormProps
         </form>
       </CardContent>
     </Card>
-  );
+  )
 }
