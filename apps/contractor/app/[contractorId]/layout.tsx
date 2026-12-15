@@ -28,6 +28,7 @@ export default async function ContractorDashboardLayout({
       assignedFindings: `/${contractorId}/findings`,
       queues: `/${contractorId}/queues`,
       notifications: `/${contractorId}/notifications`,
+      reports: `/${contractorId}/reports`,
       profile: `/${contractorId}/profile`,
     },
   };

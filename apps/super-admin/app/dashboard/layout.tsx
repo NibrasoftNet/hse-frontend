@@ -27,6 +27,7 @@ const NAVIGATION: DashboardNav = {
     users: '/dashboard/admin/users',
     categories: '/dashboard/admin/categories',
     invitations: '/dashboard/admin/invitations',
+    reports: '/dashboard/reports',
     profile: '/dashboard/profile',
   },
   client: {
@@ -34,11 +35,13 @@ const NAVIGATION: DashboardNav = {
     findingsRegister: '/dashboard/findings',
     newFinding: '/dashboard/findings/new',
     queues: '/dashboard/queues',
+    reports: '/dashboard/reports',
     profile: '/dashboard/profile',
   },
   contractor: {
     dashboard: '/dashboard/contractor',
     queues: '/dashboard/queues/contractor',
+    reports: '/dashboard/reports',
     profile: '/dashboard/profile',
   },
 };

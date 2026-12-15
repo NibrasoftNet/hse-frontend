@@ -29,6 +29,7 @@ export default async function ClientDashboardLayout({
       newFinding: `/${clientId}/findings/new`,
       queues: `/${clientId}/queues`,
       notifications: `/${clientId}/notifications`,
+      reports: `/${clientId}/reports`,
       profile: `/${clientId}/profile`,
     },
   };

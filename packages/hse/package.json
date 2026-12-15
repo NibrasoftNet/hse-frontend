@@ -38,6 +38,7 @@
     "./admin-master-data-service": "./src/admin-master-data-service.ts",
     "./mutation": "./src/mutation.ts",
     "./notifications-service": "./src/notifications-service.ts",
+    "./reports-service": "./src/reports/reports-service.ts",
     "./query-provider": "./src/query-provider.tsx",
     "./finding-status": "./src/findings/finding-status.ts",
     "./finding-types": "./src/findings/finding-types.ts",

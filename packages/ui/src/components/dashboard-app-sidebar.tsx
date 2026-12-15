@@ -58,6 +58,7 @@ export type DashboardNavRoutes = {
   assignedFindings?: string
   queues?: string
   notifications?: string
+  reports?: string
   /** The profile of the signed-in member. */
   profile?: string
 }
@@ -147,6 +148,12 @@ function buildNav(
         icon: <EnvelopeSimpleIcon />,
         permissions: PERMISSIONS.manageInvitations,
       },
+      {
+        title: "Reports",
+        url: paths.reports,
+        icon: <FolderIcon />,
+        permissions: PERMISSIONS.adminWorkspace,
+      },
     ]
 
     return {
@@ -181,6 +188,11 @@ function buildNav(
           title: "Notifications",
           url: paths.notifications,
           icon: <BellIcon />,
+        },
+        {
+          title: "Reports",
+          url: paths.reports,
+          icon: <FolderIcon />,
         },
       ]),
       projects: [],
@@ -221,6 +233,11 @@ function buildNav(
         title: "Notifications",
         url: paths.notifications,
         icon: <BellIcon />,
+      },
+      {
+        title: "Reports",
+        url: paths.reports,
+        icon: <FolderIcon />,
       },
     ]),
     projects: [],
