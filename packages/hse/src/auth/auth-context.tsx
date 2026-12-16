@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -45,6 +46,23 @@ export type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+
+function hasNoActiveOrganizationCode(value: unknown): boolean {
+  if (typeof value === 'string') {
+    return value === 'NO_ACTIVE_ORGANIZATION';
+  }
+  if (!value || typeof value !== 'object') {
+    return false;
+  }
+
+  const record = value as Record<string, unknown>;
+  return (
+    record.code === 'NO_ACTIVE_ORGANIZATION' ||
+    ['body', 'message', 'errors', 'cause'].some((key) =>
+      hasNoActiveOrganizationCode(record[key])
+    )
+  );
+}
 
 /**
  * The landing page of a member, decided by the permissions Better Auth grants
@@ -88,12 +106,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const organizationsQuery = useOrganizationsQuery(Boolean(session));
   const organizations = organizationsQuery.data ?? [];
   const sessionActiveOrganizationId = session?.session.activeOrganizationId;
-  const activeOrganizationId = organizations.some(
-    (organization) => organization.id === sessionActiveOrganizationId
-  )
-    ? sessionActiveOrganizationId
-    : undefined;
+  const [forceOrganizationSelection, setForceOrganizationSelection] =
+    useState(false);
+  const activeOrganizationId =
+    !forceOrganizationSelection &&
+    organizations.some(
+      (organization) => organization.id === sessionActiveOrganizationId
+    )
+      ? sessionActiveOrganizationId
+      : undefined;
   const roleQuery = useActiveMemberRoleQuery(activeOrganizationId);
+  const roleHasNoActiveOrganization = hasNoActiveOrganizationCode(
+    roleQuery.error
+  );
+
+  const roleRecoveryAttempt = useRef<string | null>(null);
+  useEffect(() => {
+    if (
+      !session ||
+      !sessionActiveOrganizationId ||
+      !roleHasNoActiveOrganization
+    ) {
+      return;
+    }
+
+    const key = `${session.user.id}:${sessionActiveOrganizationId}`;
+    if (roleRecoveryAttempt.current === key) {
+      return;
+    }
+
+    roleRecoveryAttempt.current = key;
+    setForceOrganizationSelection(true);
+  }, [session, sessionActiveOrganizationId, roleHasNoActiveOrganization]);
 
   const refreshSession = useCallback(async () => {
     await Promise.all([
@@ -129,20 +173,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!organization) {
       return;
     }
-    const key = `${session.user.id}:${organization.id}`;
+    const key = `${session.user.id}:${organization.id}:${forceOrganizationSelection}`;
     if (activationAttempt.current === key) {
       return;
     }
     activationAttempt.current = key;
     void activeOrganizationMutation
       .mutateAsync({ body: { organizationId: organization.id } })
-      .then(refreshSession)
+      .then(async () => {
+        await refreshSession();
+        if (forceOrganizationSelection) {
+          setForceOrganizationSelection(false);
+        }
+      })
       .catch(() => undefined);
   }, [
     session,
     activeOrganizationId,
     organizations,
     organizationsQuery.isSuccess,
+    forceOrganizationSelection,
     activeOrganizationMutation,
     refreshSession,
   ]);

@@ -1,7 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 const publicPaths = new Set(['/sign-in', '/sign-up', '/accept-invitation']);
-const sessionCookie = 'better-auth.session_token';
+const sessionCookies = [
+  '__Secure-better-auth.session_token',
+  'better-auth.session_token',
+];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -9,7 +12,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (!request.cookies.has(sessionCookie)) {
+  if (!sessionCookies.some((cookie) => request.cookies.has(cookie))) {
     const signInUrl = new URL('/sign-in', request.url);
     signInUrl.searchParams.set('next', pathname);
     return NextResponse.redirect(signInUrl);

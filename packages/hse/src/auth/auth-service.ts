@@ -56,8 +56,12 @@ export function useOrganizationsQuery(enabled = true) {
  * the permission helpers split it.
  */
 export function useActiveMemberRoleQuery(activeOrganizationId?: string) {
+  const options = getApiAuthOrganizationGetActiveMemberRoleOptions();
+
   return useQuery({
-    ...getApiAuthOrganizationGetActiveMemberRoleOptions(),
+    ...options,
+    queryKeyHashFn: (queryKey) =>
+      `${JSON.stringify(queryKey)}:${activeOrganizationId ?? ''}`,
     retry: false,
     enabled: Boolean(activeOrganizationId),
   });
