@@ -1,0 +1,92 @@
+name: hse-frontend-production
+
+x-frontend-build-args: &frontend-build-args
+  NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:?Set NEXT_PUBLIC_API_URL to the production API URL}"
+  NEXT_PUBLIC_BETTER_AUTH_URL: "${NEXT_PUBLIC_BETTER_AUTH_URL:?Set NEXT_PUBLIC_BETTER_AUTH_URL to the production auth URL}"
+  NEXT_PUBLIC_CLIENT_URL: "${NEXT_PUBLIC_CLIENT_URL:?Set NEXT_PUBLIC_CLIENT_URL to the client app domain}"
+  NEXT_PUBLIC_CONTRACTOR_URL: "${NEXT_PUBLIC_CONTRACTOR_URL:?Set NEXT_PUBLIC_CONTRACTOR_URL to the contractor app domain}"
+  NEXT_PUBLIC_SUPER_ADMIN_URL: "${NEXT_PUBLIC_SUPER_ADMIN_URL:?Set NEXT_PUBLIC_SUPER_ADMIN_URL to the super-admin app domain}"
+  NEXT_PUBLIC_FIREBASE_API_KEY: "${NEXT_PUBLIC_FIREBASE_API_KEY:-}"
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "${NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN:-}"
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: "${NEXT_PUBLIC_FIREBASE_PROJECT_ID:-}"
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "${NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET:-}"
+  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "${NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID:-}"
+  NEXT_PUBLIC_FIREBASE_APP_ID: "${NEXT_PUBLIC_FIREBASE_APP_ID:-}"
+  NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: "${NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID:-}"
+  NEXT_PUBLIC_FIREBASE_VAPID_KEY: "${NEXT_PUBLIC_FIREBASE_VAPID_KEY:-}"
+
+services:
+  # In Dokploy, attach the client DNS name to this service on port 4003.
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        <<: *frontend-build-args
+        APP_NAME: client
+        APP_PORT: "4003"
+    expose:
+      - "4003"
+    environment:
+      PORT: "4003"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.PORT).then((response) => process.exit(response.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # In Dokploy, attach the contractor DNS name to this service on port 4004.
+  contractor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        <<: *frontend-build-args
+        APP_NAME: contractor
+        APP_PORT: "4004"
+    expose:
+      - "4004"
+    environment:
+      PORT: "4004"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.PORT).then((response) => process.exit(response.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # In Dokploy, attach the super-admin DNS name to this service on port 4002.
+  super-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        <<: *frontend-build-args
+        APP_NAME: super-admin
+        APP_PORT: "4002"
+    expose:
+      - "4002"
+    environment:
+      PORT: "4002"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:' + process.env.PORT).then((response) => process.exit(response.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
