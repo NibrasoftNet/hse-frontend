@@ -85,8 +85,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const sessionQuery = useSessionQuery();
   const session = sessionQuery.data as SessionData | null | undefined;
-  const roleQuery = useActiveMemberRoleQuery(session?.session.activeOrganizationId);
   const organizationsQuery = useOrganizationsQuery(Boolean(session));
+  const organizations = organizationsQuery.data ?? [];
+  const sessionActiveOrganizationId = session?.session.activeOrganizationId;
+  const activeOrganizationId = organizations.some(
+    (organization) => organization.id === sessionActiveOrganizationId
+  )
+    ? sessionActiveOrganizationId
+    : undefined;
+  const roleQuery = useActiveMemberRoleQuery(activeOrganizationId);
 
   const refreshSession = useCallback(async () => {
     await Promise.all([
@@ -111,14 +118,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const role = (roleQuery.data as { role?: string } | undefined)?.role;
 
   // Better Auth leaves `activeOrganizationId` empty after sign-in. Pick the
-  // user's first organization once so role checks and scoped queries have a
-  // context to resolve against.
+  // user's first current membership if the session has no active organization
+  // or refers to an organization the user no longer belongs to.
   const activationAttempt = useRef<string | null>(null);
   useEffect(() => {
-    if (!session || session.session.activeOrganizationId) {
+    if (!session || activeOrganizationId || !organizationsQuery.isSuccess) {
       return;
     }
-    const organization = organizationsQuery.data?.[0];
+    const organization = organizations[0];
     if (!organization) {
       return;
     }
@@ -129,29 +136,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     activationAttempt.current = key;
     void activeOrganizationMutation
       .mutateAsync({ body: { organizationId: organization.id } })
-      .then(refreshSession);
-  }, [session, organizationsQuery.data, activeOrganizationMutation, refreshSession]);
+      .then(refreshSession)
+      .catch(() => undefined);
+  }, [
+    session,
+    activeOrganizationId,
+    organizations,
+    organizationsQuery.isSuccess,
+    activeOrganizationMutation,
+    refreshSession,
+  ]);
+
+  const unauthorized = errorStatus(sessionQuery.error) === 401;
+  const authError = unauthorized
+    ? undefined
+    : (sessionQuery.error ??
+      signInMutation.error ??
+      activeOrganizationMutation.error ??
+      roleQuery.error ??
+      organizationsQuery.error);
+  const membershipError =
+    session && organizationsQuery.isSuccess && organizations.length === 0
+      ? 'No organization membership is available for this account.'
+      : undefined;
 
   const value = useMemo<AuthContextValue>(() => {
     // An unauthorized answer to the session request only means that no
     // member is signed in, so it is not reported as a failure.
-    const unauthorized = errorStatus(sessionQuery.error) === 401;
-    const error = unauthorized
-      ? undefined
-      : (sessionQuery.error ?? signInMutation.error);
-
     return {
       session: unauthorized ? null : session,
       role,
-      roleResolved: roleQuery.isFetched,
-      organizations: organizationsQuery.data ?? [],
+      roleResolved: roleQuery.isFetched && !roleQuery.isError,
+      organizations,
       isLoading:
         sessionQuery.isLoading ||
+        organizationsQuery.isLoading ||
+        roleQuery.isLoading ||
         signInMutation.isPending ||
         signOutMutation.isPending ||
         activeOrganizationMutation.isPending ||
         acceptInvitationMutation.isPending,
-      error: error ? errorMessage(error) : undefined,
+      error: authError ? errorMessage(authError) : membershipError,
       signIn: async (email, password) => {
         await signInMutation.mutateAsync({ body: { email, password } });
         // The session, the role, and the organizations of the member are read
@@ -183,12 +208,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [
     session,
     role,
+    authError,
+    unauthorized,
+    membershipError,
     roleQuery.isFetched,
-    organizationsQuery.data,
+    roleQuery.isError,
+    roleQuery.isLoading,
+    organizations,
+    organizationsQuery.isLoading,
     sessionQuery.isLoading,
-    sessionQuery.error,
     signInMutation.isPending,
-    signInMutation.error,
     signOutMutation.isPending,
     activeOrganizationMutation.isPending,
     acceptInvitationMutation.isPending,
