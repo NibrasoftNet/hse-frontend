@@ -9,7 +9,7 @@
     "start": "next start --port 4002",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit --project tsconfig.test.json",
     "test": "vitest run",
     "test:unit": "vitest run",
     "test:e2e": "playwright test"
