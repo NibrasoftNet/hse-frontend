@@ -4,6 +4,7 @@ import "@workspace/ui/globals.css"
 import { cn } from "@workspace/ui/lib/utils"
 import { ThemeProvider } from "@workspace/ui/lib/theme-provider"
 import { Toaster } from "@workspace/ui/components/toast"
+import { Toaster as SonnerToaster } from "@workspace/ui/components/sonner"
 import { FcmBootstrap } from "@workspace/ui/components/fcm-bootstrap"
 import QueryProvider from "@workspace/hse/query-provider"
 import { AuthProvider } from "@workspace/hse/auth-context"
@@ -41,6 +42,7 @@ export default function RootLayout({
               <FcmBootstrap />
               {children}
               <Toaster />
+              <SonnerToaster />
             </AuthProvider>
           </QueryProvider>
         </ThemeProvider>

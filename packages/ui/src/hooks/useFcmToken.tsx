@@ -169,6 +169,7 @@ const useFcmToken = (userId: string | null) => {
       )
       const foregroundToastOptions = {
         description: body,
+        duration: 10_000,
         icon: (
           <span className="flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
             <BellRingingIcon
@@ -195,21 +196,6 @@ const useFcmToken = (userId: string | null) => {
         })
       } else {
         toast.info(title, foregroundToastOptions)
-      }
-
-      const notification = new Notification(title, {
-        body,
-        icon: "/notification-icon.png",
-        data: link ? { url: link } : undefined,
-      })
-      notification.onclick = (event) => {
-        event.preventDefault()
-        const target = notification.data?.url
-        notification.close()
-        if (target) {
-          window.focus()
-          router.push(target)
-        }
       }
     })
       .then((listener) => {

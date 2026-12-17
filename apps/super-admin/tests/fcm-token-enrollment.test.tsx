@@ -1,4 +1,4 @@
-import { act, renderHook } from "@testing-library/react"
+import { act, renderHook, waitFor } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import useFcmToken from "../../../packages/ui/src/hooks/useFcmToken"
 
@@ -13,6 +13,11 @@ const mocks = vi.hoisted(() => ({
 class MockNotification {
   static permission: NotificationPermission = "default"
   static requestPermission = mocks.requestPermission
+  static created = vi.fn()
+
+  constructor() {
+    MockNotification.created()
+  }
 }
 
 vi.mock("@workspace/hse/notifications-service", () => ({
@@ -42,6 +47,7 @@ describe("useFcmToken enrollment", () => {
     mocks.onForegroundMessage.mockReset().mockResolvedValue(null)
     mocks.registerDeviceToken.mockReset().mockResolvedValue(undefined)
     mocks.removeDeviceToken.mockReset().mockResolvedValue(undefined)
+    MockNotification.created.mockReset()
     mocks.requestPermission.mockReset().mockImplementation(async () => {
       MockNotification.permission = "granted"
       return "granted"
@@ -68,5 +74,29 @@ describe("useFcmToken enrollment", () => {
       token: "fcm-device-token",
       platform: "WEB",
     })
+  })
+
+  it("does not create a native popup for foreground notifications", async () => {
+    MockNotification.permission = "granted"
+    let handleForegroundMessage:
+      | ((payload: {
+          notification?: { title?: string; body?: string }
+        }) => void)
+      | undefined
+    mocks.onForegroundMessage.mockImplementation(async (handler) => {
+      handleForegroundMessage = handler
+      return vi.fn()
+    })
+
+    renderHook(() => useFcmToken("approver-1"))
+
+    await waitFor(() => expect(handleForegroundMessage).toBeTypeOf("function"))
+    act(() => {
+      handleForegroundMessage?.({
+        notification: { title: "New finding", body: "A finding was assigned." },
+      })
+    })
+
+    expect(MockNotification.created).not.toHaveBeenCalled()
   })
 })
