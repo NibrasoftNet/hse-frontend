@@ -144,6 +144,10 @@ type FindingFormProps = {
 
 type FieldErrors = Partial<Record<keyof FindingFormValues, string>>
 
+function toSelectItems(options: Array<{ id: string; name: string }>) {
+  return options.map(({ id, name }) => ({ value: id, label: name }))
+}
+
 /**
  * Validates the values before they are sent to the API.
  *
@@ -541,6 +545,7 @@ export function FindingForm({
               <div className="grid gap-2">
                 <Label htmlFor="projectId">Project</Label>
                 <Select
+                  items={toSelectItems(options.projects)}
                   value={values.projectId}
                   disabled={readOnly}
                   onValueChange={(value) => set("projectId", String(value))}
@@ -590,6 +595,7 @@ export function FindingForm({
               <div className="grid gap-2">
                 <Label htmlFor="areaId">Area</Label>
                 <Select
+                  items={toSelectItems(areaRoots)}
                   value={selectedRootId}
                   disabled={readOnly}
                   onValueChange={(value) => setValues((current) => ({
@@ -604,12 +610,12 @@ export function FindingForm({
                   </SelectContent>
                 </Select>
                 <Label htmlFor="subAreaId">Sub-area</Label>
-                <Select value={selectedSubAreaId} disabled={readOnly || !selectedRootId} onValueChange={(value) => setValues((current) => ({ ...current, areaId: String(value), areaSelectionTouched: true }))}>
+                <Select items={toSelectItems(areaChildren(selectedRootId))} value={selectedSubAreaId} disabled={readOnly || !selectedRootId} onValueChange={(value) => setValues((current) => ({ ...current, areaId: String(value), areaSelectionTouched: true }))}>
                   <SelectTrigger id="subAreaId" className="w-full"><SelectValue placeholder="Select a sub-area (optional)" /></SelectTrigger>
                   <SelectContent>{areaChildren(selectedRootId).map((area) => <SelectItem key={area.id} value={area.id}>{area.name}</SelectItem>)}</SelectContent>
                 </Select>
                 <Label htmlFor="subSubAreaId">Sub-sub-area</Label>
-                <Select value={selectedSubSubAreaId} disabled={readOnly || !selectedSubAreaId} onValueChange={(value) => setValues((current) => ({ ...current, areaId: String(value), areaSelectionTouched: true }))}>
+                <Select items={toSelectItems(areaChildren(selectedSubAreaId))} value={selectedSubSubAreaId} disabled={readOnly || !selectedSubAreaId} onValueChange={(value) => setValues((current) => ({ ...current, areaId: String(value), areaSelectionTouched: true }))}>
                   <SelectTrigger id="subSubAreaId" className="w-full"><SelectValue placeholder="Select a sub-sub-area (optional)" /></SelectTrigger>
                   <SelectContent>{areaChildren(selectedSubAreaId).map((area) => <SelectItem key={area.id} value={area.id}>{area.name}</SelectItem>)}</SelectContent>
                 </Select>
@@ -623,6 +629,7 @@ export function FindingForm({
               <div className="grid gap-2">
                 <Label htmlFor="superApproverId">Super-Approver</Label>
                 <Select
+                  items={toSelectItems(options.superApprovers ?? [])}
                   value={values.superApproverId ?? ""}
                   disabled={readOnly}
                   onValueChange={(value) =>
@@ -696,6 +703,7 @@ export function FindingForm({
                   <div className="grid gap-2">
                     <Label htmlFor="contractorId">Contractor</Label>
                     <Select
+                      items={toSelectItems(options.contractors)}
                       value={values.contractorId}
                       disabled={readOnly}
                       onValueChange={(value) =>
@@ -886,6 +894,7 @@ export function FindingForm({
               <div className="grid gap-2">
                 <Label htmlFor="categoryId">Main category</Label>
                 <Select
+                  items={toSelectItems(mainCategories)}
                   value={values.categoryId}
                   disabled={readOnly}
                   onValueChange={(value) => {
@@ -916,6 +925,7 @@ export function FindingForm({
               <div className="grid gap-2">
                 <Label htmlFor="subcategoryId">Sub category</Label>
                 <Select
+                  items={toSelectItems(subcategories)}
                   value={values.subcategoryId}
                   disabled={readOnly || subcategories.length === 0}
                   onValueChange={(value) => set("subcategoryId", String(value))}
@@ -1061,6 +1071,7 @@ export function FindingForm({
                     Environmental category
                   </Label>
                   <Select
+                    items={toSelectItems(environmentalCategories)}
                     value={values.environmentalCategoryId}
                     disabled={readOnly}
                     onValueChange={(value) =>

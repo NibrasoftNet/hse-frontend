@@ -10,7 +10,10 @@ import type { FindingFormOptions } from '@workspace/hse/finding-types';
 
 const options: FindingFormOptions = {
   projects: [{ id: 'project-1', name: 'QatarEnergy Urea Project' }],
-  areas: [{ id: 'area-1', name: 'Area 1' }],
+  areas: [
+    { id: 'area-1', name: 'Area 1' },
+    { id: 'sub-area-1', name: 'Sub-area 1', parentId: 'area-1' },
+  ],
   categories: [
     { id: 'category-1', name: 'Working at Height', type: 'hazard' },
     {
@@ -19,12 +22,19 @@ const options: FindingFormOptions = {
       parentId: 'category-1',
       type: 'hazard',
     },
-    { id: 'env-1', name: 'Emissions', type: 'environmental' },
+    { id: 'env-1', name: 'Environmental', type: 'environmental' },
+    {
+      id: 'env-subcategory-1',
+      name: 'Air Emissions',
+      parentId: 'env-1',
+      type: 'environmental',
+    },
   ],
   findingTypes: ['Unsafe Condition', 'Unsafe Act'],
   consequences: ['Minor', 'Moderate', 'Serious', 'N/A'],
   projectPhases: ['Construction', 'Commissioning'],
   contractors: [{ id: 'contractor-1', name: 'CCC' }],
+  superApprovers: [{ id: 'approver-1', name: 'Safety Lead' }],
 };
 
 function renderForm(overrides: Partial<Parameters<typeof FindingForm>[0]> = {}) {
@@ -55,6 +65,7 @@ describe('FindingForm', () => {
         supervisorAvailable: 'yes',
         safetyOfficerAvailable: 'yes',
         targetDateTime: '2026-12-15T06:00',
+        superApproverId: 'approver-1',
       },
     });
 
@@ -72,6 +83,49 @@ describe('FindingForm', () => {
     expect(screen.queryByLabelText(/gps/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/latitude/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/longitude/i)).not.toBeInTheDocument();
+  });
+
+  it('displays selected entity names instead of their ids', async () => {
+    const user = userEvent.setup();
+    renderForm({
+      initialValues: {
+        classification: 'EXTERNAL',
+        projectId: 'project-1',
+        findingDateTime: '2026-12-01T06:00',
+        areaId: 'sub-area-1',
+        place: 'Plant 1',
+        contractorId: 'contractor-1',
+        supervisorAvailable: 'yes',
+        safetyOfficerAvailable: 'yes',
+        targetDateTime: '2026-12-15T06:00',
+        superApproverId: 'approver-1',
+        categoryId: 'env-1',
+        subcategoryId: 'env-subcategory-1',
+        environmentalCategoryId: 'env-subcategory-1',
+      },
+    });
+
+    expect(screen.getByLabelText('Project')).toHaveTextContent(
+      'QatarEnergy Urea Project'
+    );
+    expect(screen.getByLabelText('Area')).toHaveTextContent('Area 1');
+    expect(screen.getByLabelText('Sub-area')).toHaveTextContent('Sub-area 1');
+    expect(screen.getByLabelText('Super-Approver')).toHaveTextContent(
+      'Safety Lead'
+    );
+    expect(screen.getByLabelText('Contractor')).toHaveTextContent('CCC');
+
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+
+    expect(screen.getByLabelText('Main category')).toHaveTextContent(
+      'Environmental'
+    );
+    expect(screen.getByLabelText('Sub category')).toHaveTextContent(
+      'Air Emissions'
+    );
+    expect(screen.getByLabelText('Environmental category')).toHaveTextContent(
+      'Air Emissions'
+    );
   });
 
   it('hides the contractor fields for an internal finding', () => {
@@ -146,6 +200,7 @@ describe('FindingForm', () => {
         safetyOfficerAvailable: 'yes',
         investigationRequired: false,
         targetDateTime: '2026-12-15T06:00',
+        superApproverId: 'approver-1',
         findingType: 'Unsafe Condition',
         categoryId: 'category-1',
         potentialConsequence: 'Serious',
