@@ -102,9 +102,6 @@ const useFcmToken = (userId: string | null) => {
         return nextToken
       } catch (error) {
         console.error("Unable to set up push notifications.", error)
-        toast.error(
-          "Push notifications could not be enabled. Please try again."
-        )
         return null
       } finally {
         isLoadingRef.current = false
