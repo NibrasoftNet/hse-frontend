@@ -1,15 +1,19 @@
-import { DashboardCard } from '@workspace/ui/components/dashboard-card';
-import { AuthorizedRoute } from '@workspace/ui/components/authorized-route';
-import { PERMISSIONS } from '@workspace/hse/permissions';
+import { AuthorizedRoute } from "@workspace/ui/components/authorized-route"
+import { OperationsDashboard } from "@workspace/ui/components/dashboards/operations-dashboard"
+import { PERMISSIONS } from "@workspace/hse/permissions"
 
 export default function ContractorDashboardPage() {
   return (
-    <AuthorizedRoute title="Contractor dashboard" permissions={PERMISSIONS.contractorWorkspace}>
-      <div className="grid gap-4 md:grid-cols-3">
-        <DashboardCard title="Awaiting my action" value="Queue" description="Respond to findings assigned to your company." />
-        <DashboardCard title="Returned to me" value="Queue" description="Revise and resubmit returned responses." />
-        <DashboardCard title="Pending verification" value="Queue" description="Track responses awaiting QAFCO verification." />
-      </div>
+    <AuthorizedRoute
+      title="Contractor dashboard"
+      description="Track your assigned findings and respond to the records that need action."
+      permissions={PERMISSIONS.contractorWorkspace}
+    >
+      <OperationsDashboard
+        persona="contractor"
+        basePath="/dashboard"
+        queuePath="/dashboard/queues/contractor"
+      />
     </AuthorizedRoute>
-  );
+  )
 }

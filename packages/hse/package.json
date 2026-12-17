@@ -39,6 +39,7 @@
     "./mutation": "./src/mutation.ts",
     "./notifications-service": "./src/notifications-service.ts",
     "./reports-service": "./src/reports/reports-service.ts",
+    "./analytics-service": "./src/analytics/analytics-service.ts",
     "./query-provider": "./src/query-provider.tsx",
     "./finding-status": "./src/findings/finding-status.ts",
     "./finding-types": "./src/findings/finding-types.ts",
