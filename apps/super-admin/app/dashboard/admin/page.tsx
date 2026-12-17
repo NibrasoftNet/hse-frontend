@@ -11,7 +11,7 @@ import {
 } from "@workspace/hse/admin-service"
 import {
   useAdminAreas,
-  useAdminProjectPhases,
+  useAdminMasterValues,
 } from "@workspace/hse/admin-master-data-service"
 import { PERMISSIONS } from "@workspace/hse/permissions"
 
@@ -22,9 +22,10 @@ const ADMIN_LINKS = [
     description: "Manage the project Area hierarchy and optional coordinates.",
   },
   {
-    href: "/dashboard/admin/project-phases",
-    title: "Project Phases",
-    description: "Manage the phases offered when Issuers raise findings.",
+    href: "/dashboard/admin/master-values",
+    title: "Finding master values",
+    description:
+      "Manage project phases, finding types, and potential consequences.",
   },
   {
     href: "/dashboard/admin/projects",
@@ -34,7 +35,8 @@ const ADMIN_LINKS = [
   {
     href: "/dashboard/admin/organizations",
     title: "Organizations",
-    description: "Create, edit, activate, and deactivate client or contractor organizations.",
+    description:
+      "Create, edit, activate, and deactivate client or contractor organizations.",
   },
   {
     href: "/dashboard/admin/users",
@@ -59,7 +61,7 @@ export default function AdminDashboardPage() {
   const projects = useAdminProjects()
   const organizations = useAdminOrganizations()
   const areas = useAdminAreas()
-  const phases = useAdminProjectPhases()
+  const masterValues = useAdminMasterValues("project_phase", 1)
   const users = useAdminUsers()
   const categories = useAdminCategories()
   const invitations = useAdminInvitations()
@@ -68,7 +70,7 @@ export default function AdminDashboardPage() {
     "/dashboard/admin/projects": projects.data?.length,
     "/dashboard/admin/organizations": organizations.data?.length,
     "/dashboard/admin/areas": areas.data?.length,
-    "/dashboard/admin/project-phases": phases.data?.length,
+    "/dashboard/admin/master-values": masterValues.data?.meta.totalItems,
     "/dashboard/admin/users": users.data?.length,
     "/dashboard/admin/categories": categories.data?.length,
     "/dashboard/admin/invitations": invitations.data?.length,

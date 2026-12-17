@@ -3,8 +3,27 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { AdministrationUsers, Analytics__Dashboards, Default, Files, Findings, FindingsCategories, FindingsLifecycle, Health, InternalResponderPools, MasterData, Notifications, type Options, Organization, ProjectInvitations, Projects, RbacExamples } from '../sdk.gen';
-import type { AdminUsersControllerActivateV1Data, AdminUsersControllerCreateV1Data, AdminUsersControllerDeactivateV1Data, AdminUsersControllerGetV1Data, AdminUsersControllerListV1Data, AdminUsersControllerUpdateV1Data, AnalyticsControllerGetChartsV1Data, AnalyticsControllerGetChartsV1Response, AnalyticsControllerGetKpisV1Data, AnalyticsControllerGetKpisV1Response, ChangeEmailData, ChangeEmailError, ChangeEmailResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateOrganizationInvitationData, CreateOrganizationInvitationError, CreateOrganizationInvitationResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, FilesControllerDeleteFileV1Data, FilesControllerFindAllPaginatedV1Data, FilesControllerFindOneV1Data, FilesControllerGetDownloadUrlV1Data, FilesControllerGetDownloadUrlV1Response, FilesControllerGetPresignedUrlV1Data, FilesControllerUpdateFileV1Data, FilesControllerUploadFileV1Data, FilesControllerUploadFileV1Response, FilesControllerUploadMultipleFilesV1Data, FilesControllerUploadMultipleFilesV1Response, FindingsCategoriesControllerActivateV1Data, FindingsCategoriesControllerActivateV1Response, FindingsCategoriesControllerCreateV1Data, FindingsCategoriesControllerCreateV1Response, FindingsCategoriesControllerDeactivateV1Data, FindingsCategoriesControllerDeactivateV1Response, FindingsCategoriesControllerGetV1Data, FindingsCategoriesControllerGetV1Response, FindingsCategoriesControllerListV1Data, FindingsCategoriesControllerListV1Response, FindingsCategoriesControllerUpdateV1Data, FindingsCategoriesControllerUpdateV1Response, FindingsControllerAddAttachmentsV1Data, FindingsControllerAddAttachmentsV1Response, FindingsControllerAddCommentV1Data, FindingsControllerAddCommentV1Response, FindingsControllerApproveV1Data, FindingsControllerApproveV1Response, FindingsControllerAssignSuperApproverV1Data, FindingsControllerAssignSuperApproverV1Response, FindingsControllerCloseV1Data, FindingsControllerCloseV1Response, FindingsControllerCreateCorrectionV1Data, FindingsControllerCreateCorrectionV1Response, FindingsControllerCreateV1Data, FindingsControllerCreateV1Response, FindingsControllerDecideExtensionV1Data, FindingsControllerDecideExtensionV1Response, FindingsControllerFindAllV1Data, FindingsControllerFindAllV1Response, FindingsControllerFindOneV1Data, FindingsControllerFindOneV1Response, FindingsControllerListSuperApproversV1Data, FindingsControllerListSuperApproversV1Response, FindingsControllerRejectV1Data, FindingsControllerRejectV1Response, FindingsControllerRequestExtensionV1Data, FindingsControllerRequestExtensionV1Response, FindingsControllerReturnToContractorV1Data, FindingsControllerReturnToContractorV1Response, FindingsControllerReturnToInitiatorV1Data, FindingsControllerReturnToInitiatorV1Response, FindingsControllerSubmitResponseV1Data, FindingsControllerSubmitResponseV1Response, FindingsControllerSubmitV1Data, FindingsControllerSubmitV1Response, FindingsControllerUpdateAnnotationsV1Data, FindingsControllerUpdateAnnotationsV1Response, FindingsControllerUpdateV1Data, FindingsControllerUpdateV1Response, FindingsControllerWithdrawV1Data, FindingsControllerWithdrawV1Response, FindingsLifecycleControllerCreateResponseV1Data, FindingsLifecycleControllerCreateResponseV1Response, FindingsLifecycleControllerUpdateResponseV1Data, FindingsLifecycleControllerUpdateResponseV1Response, GetApiAuthAccountInfoData, GetApiAuthAccountInfoError, GetApiAuthAccountInfoResponse, GetApiAuthCallbackByIdData, GetApiAuthCallbackByIdError, GetApiAuthDeleteUserCallbackData, GetApiAuthDeleteUserCallbackError, GetApiAuthDeleteUserCallbackResponse, GetApiAuthErrorData, GetApiAuthErrorError, GetApiAuthErrorResponse, GetApiAuthOkData, GetApiAuthOkError, GetApiAuthOkResponse, GetApiAuthOrganizationGetActiveMemberData, GetApiAuthOrganizationGetActiveMemberError, GetApiAuthOrganizationGetActiveMemberResponse, GetApiAuthOrganizationGetActiveMemberRoleData, GetApiAuthOrganizationGetActiveMemberRoleError, GetApiAuthOrganizationGetInvitationData, GetApiAuthOrganizationGetInvitationError, GetApiAuthOrganizationGetInvitationResponse, GetApiAuthOrganizationListData, GetApiAuthOrganizationListError, GetApiAuthOrganizationListInvitationsData, GetApiAuthOrganizationListInvitationsError, GetApiAuthOrganizationListMembersData, GetApiAuthOrganizationListMembersError, GetApiAuthOrganizationListResponse, GetApiAuthOrganizationListUserInvitationsData, GetApiAuthOrganizationListUserInvitationsError, GetApiAuthOrganizationListUserInvitationsResponse, GetApiAuthVerifyEmailData, GetApiAuthVerifyEmailError, GetApiAuthVerifyEmailResponse, GetFullOrganizationData, GetFullOrganizationError, GetFullOrganizationResponse, GetOrganizationData, GetOrganizationError, GetOrganizationResponse, GetSessionData, GetSessionError, GetSessionPostData, GetSessionPostError, HealthControllerAppInfoV1Data, HealthControllerHealthCheckV1Data, HealthControllerHealthCheckV1Error, HealthControllerHealthCheckV1Response, InternalPoolsControllerClaimFindingV1Data, InternalPoolsControllerGetEligibleMembersV1Data, InvitationsControllerAcceptV1Data, InvitationsControllerCreateV1Data, InvitationsControllerCreateV1Response, InvitationsControllerFindAllV1Data, InvitationsControllerFindAllV1Response, InvitationsControllerPreviewV1Data, InvitationsControllerPreviewV1Response, InvitationsControllerResendV1Data, InvitationsControllerResendV1Response, InvitationsControllerRevokeV1Data, InvitationsControllerRevokeV1Response, LinkSocialAccountData, LinkSocialAccountError, LinkSocialAccountResponse, ListUserAccountsData, ListUserAccountsError, ListUserAccountsResponse, ListUserSessionsData, ListUserSessionsError, ListUserSessionsResponse, MasterDataControllerListAreasV1Data, MasterDataControllerListAreasV1Response, MasterDataControllerListContractorsV1Data, MasterDataControllerListContractorsV1Response, MasterDataControllerListValuesV1Data, MasterDataControllerListValuesV1Response, NotificationControllerListV1Data, NotificationControllerMarkAllReadV1Data, NotificationControllerMarkReadV1Data, NotificationControllerRegisterDeviceTokenV1Data, NotificationControllerRemoveDeviceTokenV1Data, NotificationControllerUnreadCountV1Data, PostApiAuthCallbackByIdData, PostApiAuthCallbackByIdError, PostApiAuthGetAccessTokenData, PostApiAuthGetAccessTokenError, PostApiAuthGetAccessTokenResponse, PostApiAuthOrganizationAcceptInvitationData, PostApiAuthOrganizationAcceptInvitationError, PostApiAuthOrganizationAcceptInvitationResponse, PostApiAuthOrganizationCancelInvitationData, PostApiAuthOrganizationCancelInvitationError, PostApiAuthOrganizationCheckSlugData, PostApiAuthOrganizationCheckSlugError, PostApiAuthOrganizationCreateData, PostApiAuthOrganizationCreateError, PostApiAuthOrganizationCreateResponse, PostApiAuthOrganizationDeleteData, PostApiAuthOrganizationDeleteError, PostApiAuthOrganizationDeleteResponse, PostApiAuthOrganizationHasPermissionData, PostApiAuthOrganizationHasPermissionError, PostApiAuthOrganizationHasPermissionResponse, PostApiAuthOrganizationLeaveData, PostApiAuthOrganizationLeaveError, PostApiAuthOrganizationRejectInvitationData, PostApiAuthOrganizationRejectInvitationError, PostApiAuthOrganizationRejectInvitationResponse, PostApiAuthOrganizationRemoveMemberData, PostApiAuthOrganizationRemoveMemberError, PostApiAuthOrganizationRemoveMemberResponse, PostApiAuthOrganizationUpdateData, PostApiAuthOrganizationUpdateError, PostApiAuthOrganizationUpdateResponse, PostApiAuthRefreshTokenData, PostApiAuthRefreshTokenError, PostApiAuthRefreshTokenResponse, PostApiAuthRevokeOtherSessionsData, PostApiAuthRevokeOtherSessionsError, PostApiAuthRevokeOtherSessionsResponse, PostApiAuthRevokeSessionData, PostApiAuthRevokeSessionError, PostApiAuthRevokeSessionResponse, PostApiAuthRevokeSessionsData, PostApiAuthRevokeSessionsError, PostApiAuthRevokeSessionsResponse, PostApiAuthUnlinkAccountData, PostApiAuthUnlinkAccountError, PostApiAuthUnlinkAccountResponse, ProjectsControllerCreateV1Data, ProjectsControllerCreateV1Response, ProjectsControllerFindAllV1Data, ProjectsControllerFindAllV1Response, ProjectsControllerFindOneV1Data, ProjectsControllerFindOneV1Response, ProjectsControllerRemoveV1Data, ProjectsControllerUpdateV1Data, ProjectsControllerUpdateV1Response, RbacExampleControllerAnyMemberV1Data, RbacExampleControllerApproverV1Data, RbacExampleControllerContractorV1Data, RbacExampleControllerIssuerV1Data, RbacExampleControllerMeV1Data, RbacExampleControllerPublicRouteV1Data, RbacExampleControllerSuperadminV1Data, RequestPasswordResetData, RequestPasswordResetError, RequestPasswordResetResponse, ResetPasswordCallbackData, ResetPasswordCallbackError, ResetPasswordCallbackResponse, ResetPasswordData, ResetPasswordError, ResetPasswordResponse, SendVerificationEmailData, SendVerificationEmailError, SendVerificationEmailResponse, SetActiveOrganizationData, SetActiveOrganizationError, SetActiveOrganizationResponse, SignInEmailData, SignInEmailError, SignInEmailResponse, SignOutData, SignOutError, SignOutResponse, SignUpWithEmailAndPasswordData, SignUpWithEmailAndPasswordError, SignUpWithEmailAndPasswordResponse, SocialSignInData, SocialSignInError, SocialSignInResponse, UpdateOrganizationMemberRoleData, UpdateOrganizationMemberRoleError, UpdateOrganizationMemberRoleResponse, UpdateSessionData, UpdateSessionError, UpdateSessionResponse, UpdateUserData, UpdateUserError, UpdateUserResponse, VerifyPasswordData, VerifyPasswordError, VerifyPasswordResponse } from '../types.gen';
+import { AdministrationMasterData, AdministrationOrganizations, AdministrationUsers, Analytics__Dashboards, Default, Files, Findings, FindingsCategories, FindingsLifecycle, Health, InternalResponderPools, Mail, MasterData, Notifications, type Options, Organization, ProjectInvitations, Projects, RbacExamples } from '../sdk.gen';
+import type { AdminMasterDataControllerActivateAreaV1Data, AdminMasterDataControllerActivateAreaV1Response, AdminMasterDataControllerActivateMasterValueV1Data, AdminMasterDataControllerActivateMasterValueV1Response, AdminMasterDataControllerCreateAreaV1Data, AdminMasterDataControllerCreateAreaV1Response, AdminMasterDataControllerCreateMasterValueV1Data, AdminMasterDataControllerCreateMasterValueV1Response, AdminMasterDataControllerDeactivateAreaV1Data, AdminMasterDataControllerDeactivateAreaV1Response, AdminMasterDataControllerDeactivateMasterValueV1Data, AdminMasterDataControllerDeactivateMasterValueV1Response, AdminMasterDataControllerDeleteAreaV1Data, AdminMasterDataControllerDeleteMasterValueV1Data, AdminMasterDataControllerGetAreaV1Data, AdminMasterDataControllerGetAreaV1Response, AdminMasterDataControllerListAreasPaginatedV1Data, AdminMasterDataControllerListAreasV1Data, AdminMasterDataControllerListAreasV1Response, AdminMasterDataControllerListMasterValuesPaginatedV1Data, AdminMasterDataControllerListMasterValuesV1Data, AdminMasterDataControllerListMasterValuesV1Response, AdminMasterDataControllerUpdateAreaV1Data, AdminMasterDataControllerUpdateAreaV1Response, AdminMasterDataControllerUpdateMasterValueV1Data, AdminMasterDataControllerUpdateMasterValueV1Response, AdminOrganizationsControllerActivateV1Data, AdminOrganizationsControllerCreateV1Data, AdminOrganizationsControllerDeactivateV1Data, AdminOrganizationsControllerGetV1Data, AdminOrganizationsControllerListPaginatedV1Data, AdminOrganizationsControllerListV1Data, AdminOrganizationsControllerUpdateV1Data, AdminUsersControllerActivateV1Data, AdminUsersControllerCreateV1Data, AdminUsersControllerDeactivateV1Data, AdminUsersControllerGetV1Data, AdminUsersControllerListPaginatedV1Data, AdminUsersControllerListV1Data, AdminUsersControllerUpdateV1Data, AnalyticsControllerGetChartsV1Data, AnalyticsControllerGetChartsV1Response, AnalyticsControllerGetKpisV1Data, AnalyticsControllerGetKpisV1Response, ChangeEmailData, ChangeEmailError, ChangeEmailResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CreateOrganizationInvitationData, CreateOrganizationInvitationError, CreateOrganizationInvitationResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, FilesControllerDeleteFileV1Data, FilesControllerFindAllPaginatedV1Data, FilesControllerFindOneV1Data, FilesControllerGetDownloadUrlV1Data, FilesControllerGetDownloadUrlV1Response, FilesControllerGetPresignedUrlV1Data, FilesControllerUpdateFileV1Data, FilesControllerUploadFileV1Data, FilesControllerUploadFileV1Response, FilesControllerUploadMultipleFilesV1Data, FilesControllerUploadMultipleFilesV1Response, FindingsCategoriesControllerActivateV1Data, FindingsCategoriesControllerActivateV1Response, FindingsCategoriesControllerCreateV1Data, FindingsCategoriesControllerCreateV1Response, FindingsCategoriesControllerDeactivateV1Data, FindingsCategoriesControllerDeactivateV1Response, FindingsCategoriesControllerGetV1Data, FindingsCategoriesControllerGetV1Response, FindingsCategoriesControllerListPaginatedV1Data, FindingsCategoriesControllerListPaginatedV1Response, FindingsCategoriesControllerListV1Data, FindingsCategoriesControllerListV1Response, FindingsCategoriesControllerUpdateV1Data, FindingsCategoriesControllerUpdateV1Response, FindingsControllerAddAttachmentsV1Data, FindingsControllerAddAttachmentsV1Response, FindingsControllerAddCommentV1Data, FindingsControllerAddCommentV1Response, FindingsControllerApproveV1Data, FindingsControllerApproveV1Response, FindingsControllerAssignSuperApproverV1Data, FindingsControllerAssignSuperApproverV1Response, FindingsControllerCloseV1Data, FindingsControllerCloseV1Response, FindingsControllerCreateCorrectionV1Data, FindingsControllerCreateCorrectionV1Response, FindingsControllerCreateV1Data, FindingsControllerCreateV1Response, FindingsControllerDecideExtensionV1Data, FindingsControllerDecideExtensionV1Response, FindingsControllerFindAllV1Data, FindingsControllerFindAllV1Response, FindingsControllerFindOneV1Data, FindingsControllerFindOneV1Response, FindingsControllerListSuperApproversV1Data, FindingsControllerListSuperApproversV1Response, FindingsControllerRejectV1Data, FindingsControllerRejectV1Response, FindingsControllerRequestExtensionV1Data, FindingsControllerRequestExtensionV1Response, FindingsControllerReturnToContractorV1Data, FindingsControllerReturnToContractorV1Response, FindingsControllerReturnToInitiatorV1Data, FindingsControllerReturnToInitiatorV1Response, FindingsControllerSubmitResponseV1Data, FindingsControllerSubmitResponseV1Response, FindingsControllerSubmitV1Data, FindingsControllerSubmitV1Response, FindingsControllerUpdateAnnotationsV1Data, FindingsControllerUpdateAnnotationsV1Response, FindingsControllerUpdateV1Data, FindingsControllerUpdateV1Response, FindingsControllerWithdrawV1Data, FindingsControllerWithdrawV1Response, FindingsLifecycleControllerCreateResponseV1Data, FindingsLifecycleControllerCreateResponseV1Response, FindingsLifecycleControllerUpdateResponseV1Data, FindingsLifecycleControllerUpdateResponseV1Response, GetApiAuthAccountInfoData, GetApiAuthAccountInfoError, GetApiAuthAccountInfoResponse, GetApiAuthCallbackByIdData, GetApiAuthCallbackByIdError, GetApiAuthDeleteUserCallbackData, GetApiAuthDeleteUserCallbackError, GetApiAuthDeleteUserCallbackResponse, GetApiAuthErrorData, GetApiAuthErrorError, GetApiAuthErrorResponse, GetApiAuthOkData, GetApiAuthOkError, GetApiAuthOkResponse, GetApiAuthOrganizationGetActiveMemberData, GetApiAuthOrganizationGetActiveMemberError, GetApiAuthOrganizationGetActiveMemberResponse, GetApiAuthOrganizationGetActiveMemberRoleData, GetApiAuthOrganizationGetActiveMemberRoleError, GetApiAuthOrganizationGetInvitationData, GetApiAuthOrganizationGetInvitationError, GetApiAuthOrganizationGetInvitationResponse, GetApiAuthOrganizationListData, GetApiAuthOrganizationListError, GetApiAuthOrganizationListInvitationsData, GetApiAuthOrganizationListInvitationsError, GetApiAuthOrganizationListMembersData, GetApiAuthOrganizationListMembersError, GetApiAuthOrganizationListResponse, GetApiAuthOrganizationListUserInvitationsData, GetApiAuthOrganizationListUserInvitationsError, GetApiAuthOrganizationListUserInvitationsResponse, GetApiAuthVerifyEmailData, GetApiAuthVerifyEmailError, GetApiAuthVerifyEmailResponse, GetFullOrganizationData, GetFullOrganizationError, GetFullOrganizationResponse, GetOrganizationData, GetOrganizationError, GetOrganizationResponse, GetSessionData, GetSessionError, GetSessionPostData, GetSessionPostError, HealthControllerAppInfoV1Data, HealthControllerHealthCheckV1Data, HealthControllerHealthCheckV1Error, HealthControllerHealthCheckV1Response, InternalPoolsControllerClaimFindingV1Data, InternalPoolsControllerGetEligibleMembersV1Data, InvitationsControllerAcceptV1Data, InvitationsControllerCreateV1Data, InvitationsControllerCreateV1Response, InvitationsControllerFindAllPaginatedV1Data, InvitationsControllerFindAllPaginatedV1Response, InvitationsControllerFindAllV1Data, InvitationsControllerFindAllV1Response, InvitationsControllerPreviewV1Data, InvitationsControllerPreviewV1Response, InvitationsControllerResendV1Data, InvitationsControllerResendV1Response, InvitationsControllerRevokeV1Data, InvitationsControllerRevokeV1Response, LinkSocialAccountData, LinkSocialAccountError, LinkSocialAccountResponse, ListUserAccountsData, ListUserAccountsError, ListUserAccountsResponse, ListUserSessionsData, ListUserSessionsError, ListUserSessionsResponse, MailControllerSendTestEmailV1Data, MasterDataControllerListAreasV1Data, MasterDataControllerListAreasV1Response, MasterDataControllerListContractorsV1Data, MasterDataControllerListContractorsV1Response, MasterDataControllerListValuesV1Data, MasterDataControllerListValuesV1Response, NotificationControllerListV1Data, NotificationControllerMarkAllReadV1Data, NotificationControllerMarkReadV1Data, NotificationControllerRegisterDeviceTokenV1Data, NotificationControllerRemoveDeviceTokenV1Data, NotificationControllerUnreadCountV1Data, PostApiAuthCallbackByIdData, PostApiAuthCallbackByIdError, PostApiAuthGetAccessTokenData, PostApiAuthGetAccessTokenError, PostApiAuthGetAccessTokenResponse, PostApiAuthOrganizationAcceptInvitationData, PostApiAuthOrganizationAcceptInvitationError, PostApiAuthOrganizationAcceptInvitationResponse, PostApiAuthOrganizationCancelInvitationData, PostApiAuthOrganizationCancelInvitationError, PostApiAuthOrganizationCheckSlugData, PostApiAuthOrganizationCheckSlugError, PostApiAuthOrganizationCreateData, PostApiAuthOrganizationCreateError, PostApiAuthOrganizationCreateResponse, PostApiAuthOrganizationDeleteData, PostApiAuthOrganizationDeleteError, PostApiAuthOrganizationDeleteResponse, PostApiAuthOrganizationHasPermissionData, PostApiAuthOrganizationHasPermissionError, PostApiAuthOrganizationHasPermissionResponse, PostApiAuthOrganizationLeaveData, PostApiAuthOrganizationLeaveError, PostApiAuthOrganizationRejectInvitationData, PostApiAuthOrganizationRejectInvitationError, PostApiAuthOrganizationRejectInvitationResponse, PostApiAuthOrganizationRemoveMemberData, PostApiAuthOrganizationRemoveMemberError, PostApiAuthOrganizationRemoveMemberResponse, PostApiAuthOrganizationUpdateData, PostApiAuthOrganizationUpdateError, PostApiAuthOrganizationUpdateResponse, PostApiAuthRefreshTokenData, PostApiAuthRefreshTokenError, PostApiAuthRefreshTokenResponse, PostApiAuthRevokeOtherSessionsData, PostApiAuthRevokeOtherSessionsError, PostApiAuthRevokeOtherSessionsResponse, PostApiAuthRevokeSessionData, PostApiAuthRevokeSessionError, PostApiAuthRevokeSessionResponse, PostApiAuthRevokeSessionsData, PostApiAuthRevokeSessionsError, PostApiAuthRevokeSessionsResponse, PostApiAuthUnlinkAccountData, PostApiAuthUnlinkAccountError, PostApiAuthUnlinkAccountResponse, ProjectsControllerCreateV1Data, ProjectsControllerCreateV1Response, ProjectsControllerFindAllPaginatedV1Data, ProjectsControllerFindAllPaginatedV1Response, ProjectsControllerFindAllV1Data, ProjectsControllerFindAllV1Response, ProjectsControllerFindOneV1Data, ProjectsControllerFindOneV1Response, ProjectsControllerRemoveV1Data, ProjectsControllerUpdateV1Data, ProjectsControllerUpdateV1Response, RbacExampleControllerAnyMemberV1Data, RbacExampleControllerApproverV1Data, RbacExampleControllerContractorV1Data, RbacExampleControllerIssuerV1Data, RbacExampleControllerMeV1Data, RbacExampleControllerPublicRouteV1Data, RbacExampleControllerSuperadminV1Data, RequestPasswordResetData, RequestPasswordResetError, RequestPasswordResetResponse, ResetPasswordCallbackData, ResetPasswordCallbackError, ResetPasswordCallbackResponse, ResetPasswordData, ResetPasswordError, ResetPasswordResponse, SendVerificationEmailData, SendVerificationEmailError, SendVerificationEmailResponse, SetActiveOrganizationData, SetActiveOrganizationError, SetActiveOrganizationResponse, SignInEmailData, SignInEmailError, SignInEmailResponse, SignOutData, SignOutError, SignOutResponse, SignUpWithEmailAndPasswordData, SignUpWithEmailAndPasswordError, SignUpWithEmailAndPasswordResponse, SocialSignInData, SocialSignInError, SocialSignInResponse, UpdateOrganizationMemberRoleData, UpdateOrganizationMemberRoleError, UpdateOrganizationMemberRoleResponse, UpdateSessionData, UpdateSessionError, UpdateSessionResponse, UpdateUserData, UpdateUserError, UpdateUserResponse, VerifyPasswordData, VerifyPasswordError, VerifyPasswordResponse } from '../types.gen';
+
+/**
+ * Send a test email to verify the configured SMTP transport
+ *
+ * Requires an authenticated SUPERADMIN with an active organization. The message is sent to the address supplied in the request body.
+ */
+export const mailControllerSendTestEmailV1Mutation = (options?: Partial<Options<MailControllerSendTestEmailV1Data>>): UseMutationOptions<unknown, DefaultError, Options<MailControllerSendTestEmailV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<MailControllerSendTestEmailV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await Mail.mailControllerSendTestEmailV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -417,6 +436,54 @@ export const projectsControllerCreateV1Mutation = (options?: Partial<Options<Pro
     return mutationOptions;
 };
 
+export const projectsControllerFindAllPaginatedV1QueryKey = (options: Options<ProjectsControllerFindAllPaginatedV1Data>) => createQueryKey('projectsControllerFindAllPaginatedV1', options);
+
+/**
+ * List accessible projects using pagination
+ */
+export const projectsControllerFindAllPaginatedV1Options = (options: Options<ProjectsControllerFindAllPaginatedV1Data>) => queryOptions<ProjectsControllerFindAllPaginatedV1Response, DefaultError, ProjectsControllerFindAllPaginatedV1Response, ReturnType<typeof projectsControllerFindAllPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await Projects.projectsControllerFindAllPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: projectsControllerFindAllPaginatedV1QueryKey(options)
+});
+
+export const projectsControllerFindAllPaginatedV1InfiniteQueryKey = (options: Options<ProjectsControllerFindAllPaginatedV1Data>): QueryKey<Options<ProjectsControllerFindAllPaginatedV1Data>> => createQueryKey('projectsControllerFindAllPaginatedV1', options, true);
+
+/**
+ * List accessible projects using pagination
+ */
+export const projectsControllerFindAllPaginatedV1InfiniteOptions = (options: Options<ProjectsControllerFindAllPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<ProjectsControllerFindAllPaginatedV1Response, DefaultError, InfiniteData<ProjectsControllerFindAllPaginatedV1Response>, QueryKey<Options<ProjectsControllerFindAllPaginatedV1Data>>, number | Pick<QueryKey<Options<ProjectsControllerFindAllPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ProjectsControllerFindAllPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await Projects.projectsControllerFindAllPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: projectsControllerFindAllPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
 /**
  * Soft-delete a project (SUPERADMIN only)
  */
@@ -502,6 +569,54 @@ export const invitationsControllerCreateV1Mutation = (options?: Partial<Options<
         }
     };
     return mutationOptions;
+};
+
+export const invitationsControllerFindAllPaginatedV1QueryKey = (options: Options<InvitationsControllerFindAllPaginatedV1Data>) => createQueryKey('invitationsControllerFindAllPaginatedV1', options);
+
+/**
+ * List project invitations using pagination
+ */
+export const invitationsControllerFindAllPaginatedV1Options = (options: Options<InvitationsControllerFindAllPaginatedV1Data>) => queryOptions<InvitationsControllerFindAllPaginatedV1Response, DefaultError, InvitationsControllerFindAllPaginatedV1Response, ReturnType<typeof invitationsControllerFindAllPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await ProjectInvitations.invitationsControllerFindAllPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: invitationsControllerFindAllPaginatedV1QueryKey(options)
+});
+
+export const invitationsControllerFindAllPaginatedV1InfiniteQueryKey = (options: Options<InvitationsControllerFindAllPaginatedV1Data>): QueryKey<Options<InvitationsControllerFindAllPaginatedV1Data>> => createQueryKey('invitationsControllerFindAllPaginatedV1', options, true);
+
+/**
+ * List project invitations using pagination
+ */
+export const invitationsControllerFindAllPaginatedV1InfiniteOptions = (options: Options<InvitationsControllerFindAllPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<InvitationsControllerFindAllPaginatedV1Response, DefaultError, InfiniteData<InvitationsControllerFindAllPaginatedV1Response>, QueryKey<Options<InvitationsControllerFindAllPaginatedV1Data>>, number | Pick<QueryKey<Options<InvitationsControllerFindAllPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<InvitationsControllerFindAllPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await ProjectInvitations.invitationsControllerFindAllPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: invitationsControllerFindAllPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 export const invitationsControllerPreviewV1QueryKey = (options: Options<InvitationsControllerPreviewV1Data>) => createQueryKey('invitationsControllerPreviewV1', options);
@@ -602,6 +717,48 @@ export const adminUsersControllerCreateV1Mutation = (options?: Partial<Options<A
     return mutationOptions;
 };
 
+export const adminUsersControllerListPaginatedV1QueryKey = (options: Options<AdminUsersControllerListPaginatedV1Data>) => createQueryKey('adminUsersControllerListPaginatedV1', options);
+
+export const adminUsersControllerListPaginatedV1Options = (options: Options<AdminUsersControllerListPaginatedV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminUsersControllerListPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationUsers.adminUsersControllerListPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminUsersControllerListPaginatedV1QueryKey(options)
+});
+
+export const adminUsersControllerListPaginatedV1InfiniteQueryKey = (options: Options<AdminUsersControllerListPaginatedV1Data>): QueryKey<Options<AdminUsersControllerListPaginatedV1Data>> => createQueryKey('adminUsersControllerListPaginatedV1', options, true);
+
+export const adminUsersControllerListPaginatedV1InfiniteOptions = (options: Options<AdminUsersControllerListPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<unknown, DefaultError, InfiniteData<unknown>, QueryKey<Options<AdminUsersControllerListPaginatedV1Data>>, number | Pick<QueryKey<Options<AdminUsersControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<AdminUsersControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await AdministrationUsers.adminUsersControllerListPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: adminUsersControllerListPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
 export const adminUsersControllerGetV1QueryKey = (options: Options<AdminUsersControllerGetV1Data>) => createQueryKey('adminUsersControllerGetV1', options);
 
 export const adminUsersControllerGetV1Options = (options: Options<AdminUsersControllerGetV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminUsersControllerGetV1QueryKey>>({
@@ -649,6 +806,303 @@ export const adminUsersControllerDeactivateV1Mutation = (options?: Partial<Optio
     const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminUsersControllerDeactivateV1Data>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await AdministrationUsers.adminUsersControllerDeactivateV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminOrganizationsControllerListV1QueryKey = (options: Options<AdminOrganizationsControllerListV1Data>) => createQueryKey('adminOrganizationsControllerListV1', options);
+
+export const adminOrganizationsControllerListV1Options = (options: Options<AdminOrganizationsControllerListV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminOrganizationsControllerListV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationOrganizations.adminOrganizationsControllerListV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminOrganizationsControllerListV1QueryKey(options)
+});
+
+export const adminOrganizationsControllerCreateV1Mutation = (options?: Partial<Options<AdminOrganizationsControllerCreateV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerCreateV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerCreateV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationOrganizations.adminOrganizationsControllerCreateV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminOrganizationsControllerListPaginatedV1QueryKey = (options: Options<AdminOrganizationsControllerListPaginatedV1Data>) => createQueryKey('adminOrganizationsControllerListPaginatedV1', options);
+
+export const adminOrganizationsControllerListPaginatedV1Options = (options: Options<AdminOrganizationsControllerListPaginatedV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminOrganizationsControllerListPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationOrganizations.adminOrganizationsControllerListPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminOrganizationsControllerListPaginatedV1QueryKey(options)
+});
+
+export const adminOrganizationsControllerListPaginatedV1InfiniteQueryKey = (options: Options<AdminOrganizationsControllerListPaginatedV1Data>): QueryKey<Options<AdminOrganizationsControllerListPaginatedV1Data>> => createQueryKey('adminOrganizationsControllerListPaginatedV1', options, true);
+
+export const adminOrganizationsControllerListPaginatedV1InfiniteOptions = (options: Options<AdminOrganizationsControllerListPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<unknown, DefaultError, InfiniteData<unknown>, QueryKey<Options<AdminOrganizationsControllerListPaginatedV1Data>>, number | Pick<QueryKey<Options<AdminOrganizationsControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<AdminOrganizationsControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await AdministrationOrganizations.adminOrganizationsControllerListPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: adminOrganizationsControllerListPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+export const adminOrganizationsControllerGetV1QueryKey = (options: Options<AdminOrganizationsControllerGetV1Data>) => createQueryKey('adminOrganizationsControllerGetV1', options);
+
+export const adminOrganizationsControllerGetV1Options = (options: Options<AdminOrganizationsControllerGetV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminOrganizationsControllerGetV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationOrganizations.adminOrganizationsControllerGetV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminOrganizationsControllerGetV1QueryKey(options)
+});
+
+export const adminOrganizationsControllerUpdateV1Mutation = (options?: Partial<Options<AdminOrganizationsControllerUpdateV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerUpdateV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerUpdateV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationOrganizations.adminOrganizationsControllerUpdateV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminOrganizationsControllerActivateV1Mutation = (options?: Partial<Options<AdminOrganizationsControllerActivateV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerActivateV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerActivateV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationOrganizations.adminOrganizationsControllerActivateV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminOrganizationsControllerDeactivateV1Mutation = (options?: Partial<Options<AdminOrganizationsControllerDeactivateV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerDeactivateV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminOrganizationsControllerDeactivateV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationOrganizations.adminOrganizationsControllerDeactivateV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminMasterDataControllerListAreasV1QueryKey = (options: Options<AdminMasterDataControllerListAreasV1Data>) => createQueryKey('adminMasterDataControllerListAreasV1', options);
+
+/**
+ * List all Areas, including inactive values, for Super Admin
+ */
+export const adminMasterDataControllerListAreasV1Options = (options: Options<AdminMasterDataControllerListAreasV1Data>) => queryOptions<AdminMasterDataControllerListAreasV1Response, DefaultError, AdminMasterDataControllerListAreasV1Response, ReturnType<typeof adminMasterDataControllerListAreasV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationMasterData.adminMasterDataControllerListAreasV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminMasterDataControllerListAreasV1QueryKey(options)
+});
+
+/**
+ * Create an Area, Sub-area, or Sub-sub-area
+ */
+export const adminMasterDataControllerCreateAreaV1Mutation = (options?: Partial<Options<AdminMasterDataControllerCreateAreaV1Data>>): UseMutationOptions<AdminMasterDataControllerCreateAreaV1Response, DefaultError, Options<AdminMasterDataControllerCreateAreaV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerCreateAreaV1Response, DefaultError, Options<AdminMasterDataControllerCreateAreaV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerCreateAreaV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminMasterDataControllerListAreasPaginatedV1QueryKey = (options: Options<AdminMasterDataControllerListAreasPaginatedV1Data>) => createQueryKey('adminMasterDataControllerListAreasPaginatedV1', options);
+
+/**
+ * List Areas, including inactive values, using pagination
+ */
+export const adminMasterDataControllerListAreasPaginatedV1Options = (options: Options<AdminMasterDataControllerListAreasPaginatedV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminMasterDataControllerListAreasPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationMasterData.adminMasterDataControllerListAreasPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminMasterDataControllerListAreasPaginatedV1QueryKey(options)
+});
+
+export const adminMasterDataControllerListAreasPaginatedV1InfiniteQueryKey = (options: Options<AdminMasterDataControllerListAreasPaginatedV1Data>): QueryKey<Options<AdminMasterDataControllerListAreasPaginatedV1Data>> => createQueryKey('adminMasterDataControllerListAreasPaginatedV1', options, true);
+
+/**
+ * List Areas, including inactive values, using pagination
+ */
+export const adminMasterDataControllerListAreasPaginatedV1InfiniteOptions = (options: Options<AdminMasterDataControllerListAreasPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<unknown, DefaultError, InfiniteData<unknown>, QueryKey<Options<AdminMasterDataControllerListAreasPaginatedV1Data>>, number | Pick<QueryKey<Options<AdminMasterDataControllerListAreasPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<AdminMasterDataControllerListAreasPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await AdministrationMasterData.adminMasterDataControllerListAreasPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: adminMasterDataControllerListAreasPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Delete an unused leaf Area
+ */
+export const adminMasterDataControllerDeleteAreaV1Mutation = (options?: Partial<Options<AdminMasterDataControllerDeleteAreaV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminMasterDataControllerDeleteAreaV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminMasterDataControllerDeleteAreaV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerDeleteAreaV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminMasterDataControllerGetAreaV1QueryKey = (options: Options<AdminMasterDataControllerGetAreaV1Data>) => createQueryKey('adminMasterDataControllerGetAreaV1', options);
+
+/**
+ * Read an Area and its parent link
+ */
+export const adminMasterDataControllerGetAreaV1Options = (options: Options<AdminMasterDataControllerGetAreaV1Data>) => queryOptions<AdminMasterDataControllerGetAreaV1Response, DefaultError, AdminMasterDataControllerGetAreaV1Response, ReturnType<typeof adminMasterDataControllerGetAreaV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationMasterData.adminMasterDataControllerGetAreaV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminMasterDataControllerGetAreaV1QueryKey(options)
+});
+
+/**
+ * Update an Area, including its coordinates and parent
+ */
+export const adminMasterDataControllerUpdateAreaV1Mutation = (options?: Partial<Options<AdminMasterDataControllerUpdateAreaV1Data>>): UseMutationOptions<AdminMasterDataControllerUpdateAreaV1Response, DefaultError, Options<AdminMasterDataControllerUpdateAreaV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerUpdateAreaV1Response, DefaultError, Options<AdminMasterDataControllerUpdateAreaV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerUpdateAreaV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Activate an Area under an active parent
+ */
+export const adminMasterDataControllerActivateAreaV1Mutation = (options?: Partial<Options<AdminMasterDataControllerActivateAreaV1Data>>): UseMutationOptions<AdminMasterDataControllerActivateAreaV1Response, DefaultError, Options<AdminMasterDataControllerActivateAreaV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerActivateAreaV1Response, DefaultError, Options<AdminMasterDataControllerActivateAreaV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerActivateAreaV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Deactivate an Area and its descendants
+ */
+export const adminMasterDataControllerDeactivateAreaV1Mutation = (options?: Partial<Options<AdminMasterDataControllerDeactivateAreaV1Data>>): UseMutationOptions<AdminMasterDataControllerDeactivateAreaV1Response, DefaultError, Options<AdminMasterDataControllerDeactivateAreaV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerDeactivateAreaV1Response, DefaultError, Options<AdminMasterDataControllerDeactivateAreaV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerDeactivateAreaV1({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -948,7 +1402,7 @@ export const findingsControllerCloseV1Mutation = (options?: Partial<Options<Find
 };
 
 /**
- * Assign the verification and closure of a finding to an Approver as its Super Approver
+ * Allow the finding Issuer to assign or reassign its finding-specific Super-Approver
  */
 export const findingsControllerAssignSuperApproverV1Mutation = (options?: Partial<Options<FindingsControllerAssignSuperApproverV1Data>>): UseMutationOptions<FindingsControllerAssignSuperApproverV1Response, DefaultError, Options<FindingsControllerAssignSuperApproverV1Data>> => {
     const mutationOptions: UseMutationOptions<FindingsControllerAssignSuperApproverV1Response, DefaultError, Options<FindingsControllerAssignSuperApproverV1Data>> = {
@@ -965,7 +1419,7 @@ export const findingsControllerAssignSuperApproverV1Mutation = (options?: Partia
 };
 
 /**
- * Withdraw finding (Approver or Super-Approver only, requires mandatory reason)
+ * Withdraw finding (currently assigned Super-Approver only, requires mandatory reason)
  */
 export const findingsControllerWithdrawV1Mutation = (options?: Partial<Options<FindingsControllerWithdrawV1Data>>): UseMutationOptions<FindingsControllerWithdrawV1Response, DefaultError, Options<FindingsControllerWithdrawV1Data>> => {
     const mutationOptions: UseMutationOptions<FindingsControllerWithdrawV1Response, DefaultError, Options<FindingsControllerWithdrawV1Data>> = {
@@ -1199,6 +1653,54 @@ export const findingsCategoriesControllerCreateV1Mutation = (options?: Partial<O
         }
     };
     return mutationOptions;
+};
+
+export const findingsCategoriesControllerListPaginatedV1QueryKey = (options: Options<FindingsCategoriesControllerListPaginatedV1Data>) => createQueryKey('findingsCategoriesControllerListPaginatedV1', options);
+
+/**
+ * List finding categories and subcategories using pagination
+ */
+export const findingsCategoriesControllerListPaginatedV1Options = (options: Options<FindingsCategoriesControllerListPaginatedV1Data>) => queryOptions<FindingsCategoriesControllerListPaginatedV1Response, DefaultError, FindingsCategoriesControllerListPaginatedV1Response, ReturnType<typeof findingsCategoriesControllerListPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await FindingsCategories.findingsCategoriesControllerListPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: findingsCategoriesControllerListPaginatedV1QueryKey(options)
+});
+
+export const findingsCategoriesControllerListPaginatedV1InfiniteQueryKey = (options: Options<FindingsCategoriesControllerListPaginatedV1Data>): QueryKey<Options<FindingsCategoriesControllerListPaginatedV1Data>> => createQueryKey('findingsCategoriesControllerListPaginatedV1', options, true);
+
+/**
+ * List finding categories and subcategories using pagination
+ */
+export const findingsCategoriesControllerListPaginatedV1InfiniteOptions = (options: Options<FindingsCategoriesControllerListPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<FindingsCategoriesControllerListPaginatedV1Response, DefaultError, InfiniteData<FindingsCategoriesControllerListPaginatedV1Response>, QueryKey<Options<FindingsCategoriesControllerListPaginatedV1Data>>, number | Pick<QueryKey<Options<FindingsCategoriesControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<FindingsCategoriesControllerListPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await FindingsCategories.findingsCategoriesControllerListPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: findingsCategoriesControllerListPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
 };
 
 export const findingsCategoriesControllerGetV1QueryKey = (options: Options<FindingsCategoriesControllerGetV1Data>) => createQueryKey('findingsCategoriesControllerGetV1', options);
@@ -2356,6 +2858,157 @@ export const postApiAuthOrganizationHasPermissionMutation = (options?: Partial<O
     const mutationOptions: UseMutationOptions<PostApiAuthOrganizationHasPermissionResponse, PostApiAuthOrganizationHasPermissionError, Options<PostApiAuthOrganizationHasPermissionData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await Organization.postApiAuthOrganizationHasPermission({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminMasterDataControllerListMasterValuesV1QueryKey = (options: Options<AdminMasterDataControllerListMasterValuesV1Data>) => createQueryKey('adminMasterDataControllerListMasterValuesV1', options);
+
+/**
+ * List values for a finding master-data type
+ */
+export const adminMasterDataControllerListMasterValuesV1Options = (options: Options<AdminMasterDataControllerListMasterValuesV1Data>) => queryOptions<AdminMasterDataControllerListMasterValuesV1Response, DefaultError, AdminMasterDataControllerListMasterValuesV1Response, ReturnType<typeof adminMasterDataControllerListMasterValuesV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationMasterData.adminMasterDataControllerListMasterValuesV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminMasterDataControllerListMasterValuesV1QueryKey(options)
+});
+
+/**
+ * Create a finding master-data value
+ */
+export const adminMasterDataControllerCreateMasterValueV1Mutation = (options?: Partial<Options<AdminMasterDataControllerCreateMasterValueV1Data>>): UseMutationOptions<AdminMasterDataControllerCreateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerCreateMasterValueV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerCreateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerCreateMasterValueV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerCreateMasterValueV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const adminMasterDataControllerListMasterValuesPaginatedV1QueryKey = (options: Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>) => createQueryKey('adminMasterDataControllerListMasterValuesPaginatedV1', options);
+
+/**
+ * List values for a finding master-data type using pagination
+ */
+export const adminMasterDataControllerListMasterValuesPaginatedV1Options = (options: Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>) => queryOptions<unknown, DefaultError, unknown, ReturnType<typeof adminMasterDataControllerListMasterValuesPaginatedV1QueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await AdministrationMasterData.adminMasterDataControllerListMasterValuesPaginatedV1({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: adminMasterDataControllerListMasterValuesPaginatedV1QueryKey(options)
+});
+
+export const adminMasterDataControllerListMasterValuesPaginatedV1InfiniteQueryKey = (options: Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>): QueryKey<Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>> => createQueryKey('adminMasterDataControllerListMasterValuesPaginatedV1', options, true);
+
+/**
+ * List values for a finding master-data type using pagination
+ */
+export const adminMasterDataControllerListMasterValuesPaginatedV1InfiniteOptions = (options: Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>) => {
+    const opts = infiniteQueryOptions<unknown, DefaultError, InfiniteData<unknown>, QueryKey<Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>>, number | Pick<QueryKey<Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    page: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await AdministrationMasterData.adminMasterDataControllerListMasterValuesPaginatedV1({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: adminMasterDataControllerListMasterValuesPaginatedV1InfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};
+
+/**
+ * Delete an unused finding master-data value
+ */
+export const adminMasterDataControllerDeleteMasterValueV1Mutation = (options?: Partial<Options<AdminMasterDataControllerDeleteMasterValueV1Data>>): UseMutationOptions<unknown, DefaultError, Options<AdminMasterDataControllerDeleteMasterValueV1Data>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<AdminMasterDataControllerDeleteMasterValueV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerDeleteMasterValueV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Update a finding master-data value
+ */
+export const adminMasterDataControllerUpdateMasterValueV1Mutation = (options?: Partial<Options<AdminMasterDataControllerUpdateMasterValueV1Data>>): UseMutationOptions<AdminMasterDataControllerUpdateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerUpdateMasterValueV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerUpdateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerUpdateMasterValueV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerUpdateMasterValueV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Activate a finding master-data value
+ */
+export const adminMasterDataControllerActivateMasterValueV1Mutation = (options?: Partial<Options<AdminMasterDataControllerActivateMasterValueV1Data>>): UseMutationOptions<AdminMasterDataControllerActivateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerActivateMasterValueV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerActivateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerActivateMasterValueV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerActivateMasterValueV1({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Deactivate a finding master-data value
+ */
+export const adminMasterDataControllerDeactivateMasterValueV1Mutation = (options?: Partial<Options<AdminMasterDataControllerDeactivateMasterValueV1Data>>): UseMutationOptions<AdminMasterDataControllerDeactivateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerDeactivateMasterValueV1Data>> => {
+    const mutationOptions: UseMutationOptions<AdminMasterDataControllerDeactivateMasterValueV1Response, DefaultError, Options<AdminMasterDataControllerDeactivateMasterValueV1Data>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await AdministrationMasterData.adminMasterDataControllerDeactivateMasterValueV1({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

@@ -49,7 +49,7 @@ export type DashboardNavRoutes = {
   organizations?: string
   projects?: string
   areas?: string
-  projectPhases?: string
+  masterValues?: string
   users?: string
   categories?: string
   invitations?: string
@@ -124,8 +124,8 @@ function buildNav(
         permissions: PERMISSIONS.adminWorkspace,
       },
       {
-        title: "Project Phases",
-        url: paths.projectPhases,
+        title: "Finding master values",
+        url: paths.masterValues,
         icon: <TagIcon />,
         permissions: PERMISSIONS.adminWorkspace,
       },

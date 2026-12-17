@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { client } from "@workspace/api-client/client"
+import type { FindingMasterValueDto } from "@workspace/api-client"
 import { requestHeaders } from "./mutation"
 import "./api"
 
@@ -15,12 +16,8 @@ export type AdminArea = {
   latitude: number | null
   longitude: number | null
 }
-export type AdminProjectPhase = {
-  id: string
-  value: string
-  active: boolean
-  sortOrder: number
-}
+export type AdminMasterValueType = FindingMasterValueDto["type"]
+export type AdminMasterValue = FindingMasterValueDto
 export type AdminPaginatedResult<T> = {
   data: T[]
   meta: {
@@ -53,19 +50,11 @@ export function useAdminAreas() {
     queryFn: () => requestAdmin<AdminArea[]>("GET", "/api/v1/admin/areas"),
   })
 }
-export function useAdminProjectPhases() {
-  return useQuery({
-    queryKey: ["adminProjectPhases"],
-    queryFn: () =>
-      requestAdmin<AdminProjectPhase[]>("GET", "/api/v1/admin/project-phases"),
-  })
-}
-
 export function useAdminPaginatedList<T>(
   queryKey: string,
   url: string,
   page: number,
-  queryParams: Record<string, string | number | undefined> = {},
+  queryParams: Record<string, string | number | undefined> = {}
 ) {
   const params = new URLSearchParams({ page: String(page), limit: "20" })
   for (const [key, value] of Object.entries(queryParams)) {
@@ -74,7 +63,22 @@ export function useAdminPaginatedList<T>(
   return useQuery({
     queryKey: [queryKey, page, queryParams],
     queryFn: () =>
-      requestAdmin<AdminPaginatedResult<T>>("GET", `${url}?${params.toString()}`),
+      requestAdmin<AdminPaginatedResult<T>>(
+        "GET",
+        `${url}?${params.toString()}`
+      ),
+  })
+}
+
+export function useAdminMasterValues(type: AdminMasterValueType, page: number) {
+  const params = new URLSearchParams({ page: String(page), limit: "20" })
+  return useQuery({
+    queryKey: ["adminMasterValuesPaginated", type, page],
+    queryFn: () =>
+      requestAdmin<AdminPaginatedResult<AdminMasterValue>>(
+        "GET",
+        `/api/v1/admin/master-values/${type}/paginated?${params.toString()}`
+      ),
   })
 }
 
@@ -91,11 +95,14 @@ function useAdminMasterMutation<T>() {
   >({
     mutationFn: ({ url, method, body }) => requestAdmin<T>(method, url, body),
     onSuccess: async (_result, variables) => {
+      const isMasterValue = variables.url.includes("/master-values/")
       await queryClient.invalidateQueries({
-        queryKey: [variables.url.includes("project-phases") ? "adminProjectPhases" : "adminAreas"],
+        queryKey: [isMasterValue ? "adminMasterValues" : "adminAreas"],
       })
       await queryClient.invalidateQueries({
-        queryKey: [variables.url.includes("project-phases") ? "adminProjectPhasesPaginated" : "adminAreasPaginated"],
+        queryKey: [
+          isMasterValue ? "adminMasterValuesPaginated" : "adminAreasPaginated",
+        ],
       })
       await queryClient.invalidateQueries({
         queryKey: [{ _id: "masterDataControllerListAreasV1" }],
@@ -109,6 +116,6 @@ function useAdminMasterMutation<T>() {
 
 export function useAdminMasterDataMutation() {
   return useAdminMasterMutation<
-    AdminArea | AdminProjectPhase | { id: string; deleted: boolean }
+    AdminArea | AdminMasterValue | { id: string; deleted: boolean }
   >()
 }

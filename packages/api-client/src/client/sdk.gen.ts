@@ -2,7 +2,7 @@
 
 import { client } from './client.gen';
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client/index';
-import type { AdminUsersControllerActivateV1Data, AdminUsersControllerActivateV1Responses, AdminUsersControllerCreateV1Data, AdminUsersControllerCreateV1Responses, AdminUsersControllerDeactivateV1Data, AdminUsersControllerDeactivateV1Responses, AdminUsersControllerGetV1Data, AdminUsersControllerGetV1Responses, AdminUsersControllerListV1Data, AdminUsersControllerListV1Responses, AdminUsersControllerUpdateV1Data, AdminUsersControllerUpdateV1Responses, AnalyticsControllerGetChartsV1Data, AnalyticsControllerGetChartsV1Responses, AnalyticsControllerGetKpisV1Data, AnalyticsControllerGetKpisV1Responses, ChangeEmailData, ChangeEmailErrors, ChangeEmailResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateOrganizationInvitationData, CreateOrganizationInvitationErrors, CreateOrganizationInvitationResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, FilesControllerDeleteFileV1Data, FilesControllerDeleteFileV1Responses, FilesControllerFindAllPaginatedV1Data, FilesControllerFindAllPaginatedV1Responses, FilesControllerFindOneV1Data, FilesControllerFindOneV1Responses, FilesControllerGetDownloadUrlV1Data, FilesControllerGetDownloadUrlV1Responses, FilesControllerGetPresignedUrlV1Data, FilesControllerGetPresignedUrlV1Responses, FilesControllerUpdateFileV1Data, FilesControllerUpdateFileV1Responses, FilesControllerUploadFileV1Data, FilesControllerUploadFileV1Responses, FilesControllerUploadMultipleFilesV1Data, FilesControllerUploadMultipleFilesV1Responses, FindingsCategoriesControllerActivateV1Data, FindingsCategoriesControllerActivateV1Responses, FindingsCategoriesControllerCreateV1Data, FindingsCategoriesControllerCreateV1Responses, FindingsCategoriesControllerDeactivateV1Data, FindingsCategoriesControllerDeactivateV1Responses, FindingsCategoriesControllerGetV1Data, FindingsCategoriesControllerGetV1Responses, FindingsCategoriesControllerListV1Data, FindingsCategoriesControllerListV1Responses, FindingsCategoriesControllerUpdateV1Data, FindingsCategoriesControllerUpdateV1Responses, FindingsControllerAddAttachmentsV1Data, FindingsControllerAddAttachmentsV1Responses, FindingsControllerAddCommentV1Data, FindingsControllerAddCommentV1Responses, FindingsControllerApproveV1Data, FindingsControllerApproveV1Responses, FindingsControllerAssignSuperApproverV1Data, FindingsControllerAssignSuperApproverV1Responses, FindingsControllerCloseV1Data, FindingsControllerCloseV1Responses, FindingsControllerCreateCorrectionV1Data, FindingsControllerCreateCorrectionV1Responses, FindingsControllerCreateV1Data, FindingsControllerCreateV1Responses, FindingsControllerDecideExtensionV1Data, FindingsControllerDecideExtensionV1Responses, FindingsControllerFindAllV1Data, FindingsControllerFindAllV1Responses, FindingsControllerFindOneV1Data, FindingsControllerFindOneV1Responses, FindingsControllerListSuperApproversV1Data, FindingsControllerListSuperApproversV1Responses, FindingsControllerRejectV1Data, FindingsControllerRejectV1Responses, FindingsControllerRequestExtensionV1Data, FindingsControllerRequestExtensionV1Responses, FindingsControllerReturnToContractorV1Data, FindingsControllerReturnToContractorV1Responses, FindingsControllerReturnToInitiatorV1Data, FindingsControllerReturnToInitiatorV1Responses, FindingsControllerSubmitResponseV1Data, FindingsControllerSubmitResponseV1Responses, FindingsControllerSubmitV1Data, FindingsControllerSubmitV1Responses, FindingsControllerUpdateAnnotationsV1Data, FindingsControllerUpdateAnnotationsV1Responses, FindingsControllerUpdateV1Data, FindingsControllerUpdateV1Responses, FindingsControllerWithdrawV1Data, FindingsControllerWithdrawV1Responses, FindingsLifecycleControllerCreateResponseV1Data, FindingsLifecycleControllerCreateResponseV1Responses, FindingsLifecycleControllerUpdateResponseV1Data, FindingsLifecycleControllerUpdateResponseV1Responses, GetApiAuthAccountInfoData, GetApiAuthAccountInfoErrors, GetApiAuthAccountInfoResponses, GetApiAuthCallbackByIdData, GetApiAuthCallbackByIdErrors, GetApiAuthDeleteUserCallbackData, GetApiAuthDeleteUserCallbackErrors, GetApiAuthDeleteUserCallbackResponses, GetApiAuthErrorData, GetApiAuthErrorErrors, GetApiAuthErrorResponses, GetApiAuthOkData, GetApiAuthOkErrors, GetApiAuthOkResponses, GetApiAuthOrganizationGetActiveMemberData, GetApiAuthOrganizationGetActiveMemberErrors, GetApiAuthOrganizationGetActiveMemberResponses, GetApiAuthOrganizationGetActiveMemberRoleData, GetApiAuthOrganizationGetActiveMemberRoleErrors, GetApiAuthOrganizationGetInvitationData, GetApiAuthOrganizationGetInvitationErrors, GetApiAuthOrganizationGetInvitationResponses, GetApiAuthOrganizationListData, GetApiAuthOrganizationListErrors, GetApiAuthOrganizationListInvitationsData, GetApiAuthOrganizationListInvitationsErrors, GetApiAuthOrganizationListMembersData, GetApiAuthOrganizationListMembersErrors, GetApiAuthOrganizationListResponses, GetApiAuthOrganizationListUserInvitationsData, GetApiAuthOrganizationListUserInvitationsErrors, GetApiAuthOrganizationListUserInvitationsResponses, GetApiAuthVerifyEmailData, GetApiAuthVerifyEmailErrors, GetApiAuthVerifyEmailResponses, GetFullOrganizationData, GetFullOrganizationErrors, GetFullOrganizationResponses, GetOrganizationData, GetOrganizationErrors, GetOrganizationResponses, GetSessionData, GetSessionErrors, GetSessionPostData, GetSessionPostErrors, GetSessionPostResponses, GetSessionResponses, HealthControllerAppInfoV1Data, HealthControllerAppInfoV1Responses, HealthControllerHealthCheckV1Data, HealthControllerHealthCheckV1Errors, HealthControllerHealthCheckV1Responses, InternalPoolsControllerClaimFindingV1Data, InternalPoolsControllerClaimFindingV1Responses, InternalPoolsControllerGetEligibleMembersV1Data, InternalPoolsControllerGetEligibleMembersV1Responses, InvitationsControllerAcceptV1Data, InvitationsControllerAcceptV1Errors, InvitationsControllerAcceptV1Responses, InvitationsControllerCreateV1Data, InvitationsControllerCreateV1Errors, InvitationsControllerCreateV1Responses, InvitationsControllerFindAllV1Data, InvitationsControllerFindAllV1Responses, InvitationsControllerPreviewV1Data, InvitationsControllerPreviewV1Responses, InvitationsControllerResendV1Data, InvitationsControllerResendV1Responses, InvitationsControllerRevokeV1Data, InvitationsControllerRevokeV1Responses, LinkSocialAccountData, LinkSocialAccountErrors, LinkSocialAccountResponses, ListUserAccountsData, ListUserAccountsErrors, ListUserAccountsResponses, ListUserSessionsData, ListUserSessionsErrors, ListUserSessionsResponses, MasterDataControllerListAreasV1Data, MasterDataControllerListAreasV1Responses, MasterDataControllerListContractorsV1Data, MasterDataControllerListContractorsV1Responses, MasterDataControllerListValuesV1Data, MasterDataControllerListValuesV1Responses, NotificationControllerListV1Data, NotificationControllerListV1Responses, NotificationControllerMarkAllReadV1Data, NotificationControllerMarkAllReadV1Responses, NotificationControllerMarkReadV1Data, NotificationControllerMarkReadV1Errors, NotificationControllerRegisterDeviceTokenV1Data, NotificationControllerRegisterDeviceTokenV1Responses, NotificationControllerRemoveDeviceTokenV1Data, NotificationControllerRemoveDeviceTokenV1Responses, NotificationControllerUnreadCountV1Data, NotificationControllerUnreadCountV1Responses, PostApiAuthCallbackByIdData, PostApiAuthCallbackByIdErrors, PostApiAuthGetAccessTokenData, PostApiAuthGetAccessTokenErrors, PostApiAuthGetAccessTokenResponses, PostApiAuthOrganizationAcceptInvitationData, PostApiAuthOrganizationAcceptInvitationErrors, PostApiAuthOrganizationAcceptInvitationResponses, PostApiAuthOrganizationCancelInvitationData, PostApiAuthOrganizationCancelInvitationErrors, PostApiAuthOrganizationCheckSlugData, PostApiAuthOrganizationCheckSlugErrors, PostApiAuthOrganizationCreateData, PostApiAuthOrganizationCreateErrors, PostApiAuthOrganizationCreateResponses, PostApiAuthOrganizationDeleteData, PostApiAuthOrganizationDeleteErrors, PostApiAuthOrganizationDeleteResponses, PostApiAuthOrganizationHasPermissionData, PostApiAuthOrganizationHasPermissionErrors, PostApiAuthOrganizationHasPermissionResponses, PostApiAuthOrganizationLeaveData, PostApiAuthOrganizationLeaveErrors, PostApiAuthOrganizationRejectInvitationData, PostApiAuthOrganizationRejectInvitationErrors, PostApiAuthOrganizationRejectInvitationResponses, PostApiAuthOrganizationRemoveMemberData, PostApiAuthOrganizationRemoveMemberErrors, PostApiAuthOrganizationRemoveMemberResponses, PostApiAuthOrganizationUpdateData, PostApiAuthOrganizationUpdateErrors, PostApiAuthOrganizationUpdateResponses, PostApiAuthRefreshTokenData, PostApiAuthRefreshTokenErrors, PostApiAuthRefreshTokenResponses, PostApiAuthRevokeOtherSessionsData, PostApiAuthRevokeOtherSessionsErrors, PostApiAuthRevokeOtherSessionsResponses, PostApiAuthRevokeSessionData, PostApiAuthRevokeSessionErrors, PostApiAuthRevokeSessionResponses, PostApiAuthRevokeSessionsData, PostApiAuthRevokeSessionsErrors, PostApiAuthRevokeSessionsResponses, PostApiAuthUnlinkAccountData, PostApiAuthUnlinkAccountErrors, PostApiAuthUnlinkAccountResponses, ProjectsControllerCreateV1Data, ProjectsControllerCreateV1Errors, ProjectsControllerCreateV1Responses, ProjectsControllerFindAllV1Data, ProjectsControllerFindAllV1Responses, ProjectsControllerFindOneV1Data, ProjectsControllerFindOneV1Errors, ProjectsControllerFindOneV1Responses, ProjectsControllerRemoveV1Data, ProjectsControllerRemoveV1Errors, ProjectsControllerUpdateV1Data, ProjectsControllerUpdateV1Errors, ProjectsControllerUpdateV1Responses, RbacExampleControllerAnyMemberV1Data, RbacExampleControllerAnyMemberV1Errors, RbacExampleControllerApproverV1Data, RbacExampleControllerApproverV1Errors, RbacExampleControllerContractorV1Data, RbacExampleControllerContractorV1Errors, RbacExampleControllerIssuerV1Data, RbacExampleControllerIssuerV1Errors, RbacExampleControllerMeV1Data, RbacExampleControllerMeV1Errors, RbacExampleControllerPublicRouteV1Data, RbacExampleControllerPublicRouteV1Responses, RbacExampleControllerSuperadminV1Data, RbacExampleControllerSuperadminV1Errors, RequestPasswordResetData, RequestPasswordResetErrors, RequestPasswordResetResponses, ResetPasswordCallbackData, ResetPasswordCallbackErrors, ResetPasswordCallbackResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SendVerificationEmailData, SendVerificationEmailErrors, SendVerificationEmailResponses, SetActiveOrganizationData, SetActiveOrganizationErrors, SetActiveOrganizationResponses, SignInEmailData, SignInEmailErrors, SignInEmailResponses, SignOutData, SignOutErrors, SignOutResponses, SignUpWithEmailAndPasswordData, SignUpWithEmailAndPasswordErrors, SignUpWithEmailAndPasswordResponses, SocialSignInData, SocialSignInErrors, SocialSignInResponses, UpdateOrganizationMemberRoleData, UpdateOrganizationMemberRoleErrors, UpdateOrganizationMemberRoleResponses, UpdateSessionData, UpdateSessionErrors, UpdateSessionResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, VerifyPasswordData, VerifyPasswordErrors, VerifyPasswordResponses } from './types.gen';
+import type { AdminMasterDataControllerActivateAreaV1Data, AdminMasterDataControllerActivateAreaV1Responses, AdminMasterDataControllerActivateMasterValueV1Data, AdminMasterDataControllerActivateMasterValueV1Responses, AdminMasterDataControllerCreateAreaV1Data, AdminMasterDataControllerCreateAreaV1Responses, AdminMasterDataControllerCreateMasterValueV1Data, AdminMasterDataControllerCreateMasterValueV1Responses, AdminMasterDataControllerDeactivateAreaV1Data, AdminMasterDataControllerDeactivateAreaV1Responses, AdminMasterDataControllerDeactivateMasterValueV1Data, AdminMasterDataControllerDeactivateMasterValueV1Responses, AdminMasterDataControllerDeleteAreaV1Data, AdminMasterDataControllerDeleteAreaV1Responses, AdminMasterDataControllerDeleteMasterValueV1Data, AdminMasterDataControllerDeleteMasterValueV1Responses, AdminMasterDataControllerGetAreaV1Data, AdminMasterDataControllerGetAreaV1Responses, AdminMasterDataControllerListAreasPaginatedV1Data, AdminMasterDataControllerListAreasPaginatedV1Responses, AdminMasterDataControllerListAreasV1Data, AdminMasterDataControllerListAreasV1Responses, AdminMasterDataControllerListMasterValuesPaginatedV1Data, AdminMasterDataControllerListMasterValuesPaginatedV1Responses, AdminMasterDataControllerListMasterValuesV1Data, AdminMasterDataControllerListMasterValuesV1Responses, AdminMasterDataControllerUpdateAreaV1Data, AdminMasterDataControllerUpdateAreaV1Responses, AdminMasterDataControllerUpdateMasterValueV1Data, AdminMasterDataControllerUpdateMasterValueV1Responses, AdminOrganizationsControllerActivateV1Data, AdminOrganizationsControllerActivateV1Responses, AdminOrganizationsControllerCreateV1Data, AdminOrganizationsControllerCreateV1Responses, AdminOrganizationsControllerDeactivateV1Data, AdminOrganizationsControllerDeactivateV1Responses, AdminOrganizationsControllerGetV1Data, AdminOrganizationsControllerGetV1Responses, AdminOrganizationsControllerListPaginatedV1Data, AdminOrganizationsControllerListPaginatedV1Responses, AdminOrganizationsControllerListV1Data, AdminOrganizationsControllerListV1Responses, AdminOrganizationsControllerUpdateV1Data, AdminOrganizationsControllerUpdateV1Responses, AdminUsersControllerActivateV1Data, AdminUsersControllerActivateV1Responses, AdminUsersControllerCreateV1Data, AdminUsersControllerCreateV1Responses, AdminUsersControllerDeactivateV1Data, AdminUsersControllerDeactivateV1Responses, AdminUsersControllerGetV1Data, AdminUsersControllerGetV1Responses, AdminUsersControllerListPaginatedV1Data, AdminUsersControllerListPaginatedV1Responses, AdminUsersControllerListV1Data, AdminUsersControllerListV1Responses, AdminUsersControllerUpdateV1Data, AdminUsersControllerUpdateV1Responses, AnalyticsControllerGetChartsV1Data, AnalyticsControllerGetChartsV1Responses, AnalyticsControllerGetKpisV1Data, AnalyticsControllerGetKpisV1Responses, ChangeEmailData, ChangeEmailErrors, ChangeEmailResponses, ChangePasswordData, ChangePasswordErrors, ChangePasswordResponses, CreateOrganizationInvitationData, CreateOrganizationInvitationErrors, CreateOrganizationInvitationResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, FilesControllerDeleteFileV1Data, FilesControllerDeleteFileV1Responses, FilesControllerFindAllPaginatedV1Data, FilesControllerFindAllPaginatedV1Responses, FilesControllerFindOneV1Data, FilesControllerFindOneV1Responses, FilesControllerGetDownloadUrlV1Data, FilesControllerGetDownloadUrlV1Responses, FilesControllerGetPresignedUrlV1Data, FilesControllerGetPresignedUrlV1Responses, FilesControllerUpdateFileV1Data, FilesControllerUpdateFileV1Responses, FilesControllerUploadFileV1Data, FilesControllerUploadFileV1Responses, FilesControllerUploadMultipleFilesV1Data, FilesControllerUploadMultipleFilesV1Responses, FindingsCategoriesControllerActivateV1Data, FindingsCategoriesControllerActivateV1Responses, FindingsCategoriesControllerCreateV1Data, FindingsCategoriesControllerCreateV1Responses, FindingsCategoriesControllerDeactivateV1Data, FindingsCategoriesControllerDeactivateV1Responses, FindingsCategoriesControllerGetV1Data, FindingsCategoriesControllerGetV1Responses, FindingsCategoriesControllerListPaginatedV1Data, FindingsCategoriesControllerListPaginatedV1Responses, FindingsCategoriesControllerListV1Data, FindingsCategoriesControllerListV1Responses, FindingsCategoriesControllerUpdateV1Data, FindingsCategoriesControllerUpdateV1Responses, FindingsControllerAddAttachmentsV1Data, FindingsControllerAddAttachmentsV1Responses, FindingsControllerAddCommentV1Data, FindingsControllerAddCommentV1Responses, FindingsControllerApproveV1Data, FindingsControllerApproveV1Responses, FindingsControllerAssignSuperApproverV1Data, FindingsControllerAssignSuperApproverV1Responses, FindingsControllerCloseV1Data, FindingsControllerCloseV1Responses, FindingsControllerCreateCorrectionV1Data, FindingsControllerCreateCorrectionV1Responses, FindingsControllerCreateV1Data, FindingsControllerCreateV1Responses, FindingsControllerDecideExtensionV1Data, FindingsControllerDecideExtensionV1Responses, FindingsControllerFindAllV1Data, FindingsControllerFindAllV1Responses, FindingsControllerFindOneV1Data, FindingsControllerFindOneV1Responses, FindingsControllerListSuperApproversV1Data, FindingsControllerListSuperApproversV1Responses, FindingsControllerRejectV1Data, FindingsControllerRejectV1Responses, FindingsControllerRequestExtensionV1Data, FindingsControllerRequestExtensionV1Responses, FindingsControllerReturnToContractorV1Data, FindingsControllerReturnToContractorV1Responses, FindingsControllerReturnToInitiatorV1Data, FindingsControllerReturnToInitiatorV1Responses, FindingsControllerSubmitResponseV1Data, FindingsControllerSubmitResponseV1Responses, FindingsControllerSubmitV1Data, FindingsControllerSubmitV1Responses, FindingsControllerUpdateAnnotationsV1Data, FindingsControllerUpdateAnnotationsV1Responses, FindingsControllerUpdateV1Data, FindingsControllerUpdateV1Responses, FindingsControllerWithdrawV1Data, FindingsControllerWithdrawV1Responses, FindingsLifecycleControllerCreateResponseV1Data, FindingsLifecycleControllerCreateResponseV1Responses, FindingsLifecycleControllerUpdateResponseV1Data, FindingsLifecycleControllerUpdateResponseV1Responses, GetApiAuthAccountInfoData, GetApiAuthAccountInfoErrors, GetApiAuthAccountInfoResponses, GetApiAuthCallbackByIdData, GetApiAuthCallbackByIdErrors, GetApiAuthDeleteUserCallbackData, GetApiAuthDeleteUserCallbackErrors, GetApiAuthDeleteUserCallbackResponses, GetApiAuthErrorData, GetApiAuthErrorErrors, GetApiAuthErrorResponses, GetApiAuthOkData, GetApiAuthOkErrors, GetApiAuthOkResponses, GetApiAuthOrganizationGetActiveMemberData, GetApiAuthOrganizationGetActiveMemberErrors, GetApiAuthOrganizationGetActiveMemberResponses, GetApiAuthOrganizationGetActiveMemberRoleData, GetApiAuthOrganizationGetActiveMemberRoleErrors, GetApiAuthOrganizationGetInvitationData, GetApiAuthOrganizationGetInvitationErrors, GetApiAuthOrganizationGetInvitationResponses, GetApiAuthOrganizationListData, GetApiAuthOrganizationListErrors, GetApiAuthOrganizationListInvitationsData, GetApiAuthOrganizationListInvitationsErrors, GetApiAuthOrganizationListMembersData, GetApiAuthOrganizationListMembersErrors, GetApiAuthOrganizationListResponses, GetApiAuthOrganizationListUserInvitationsData, GetApiAuthOrganizationListUserInvitationsErrors, GetApiAuthOrganizationListUserInvitationsResponses, GetApiAuthVerifyEmailData, GetApiAuthVerifyEmailErrors, GetApiAuthVerifyEmailResponses, GetFullOrganizationData, GetFullOrganizationErrors, GetFullOrganizationResponses, GetOrganizationData, GetOrganizationErrors, GetOrganizationResponses, GetSessionData, GetSessionErrors, GetSessionPostData, GetSessionPostErrors, GetSessionPostResponses, GetSessionResponses, HealthControllerAppInfoV1Data, HealthControllerAppInfoV1Responses, HealthControllerHealthCheckV1Data, HealthControllerHealthCheckV1Errors, HealthControllerHealthCheckV1Responses, InternalPoolsControllerClaimFindingV1Data, InternalPoolsControllerClaimFindingV1Responses, InternalPoolsControllerGetEligibleMembersV1Data, InternalPoolsControllerGetEligibleMembersV1Responses, InvitationsControllerAcceptV1Data, InvitationsControllerAcceptV1Errors, InvitationsControllerAcceptV1Responses, InvitationsControllerCreateV1Data, InvitationsControllerCreateV1Errors, InvitationsControllerCreateV1Responses, InvitationsControllerFindAllPaginatedV1Data, InvitationsControllerFindAllPaginatedV1Responses, InvitationsControllerFindAllV1Data, InvitationsControllerFindAllV1Responses, InvitationsControllerPreviewV1Data, InvitationsControllerPreviewV1Responses, InvitationsControllerResendV1Data, InvitationsControllerResendV1Responses, InvitationsControllerRevokeV1Data, InvitationsControllerRevokeV1Responses, LinkSocialAccountData, LinkSocialAccountErrors, LinkSocialAccountResponses, ListUserAccountsData, ListUserAccountsErrors, ListUserAccountsResponses, ListUserSessionsData, ListUserSessionsErrors, ListUserSessionsResponses, MailControllerSendTestEmailV1Data, MailControllerSendTestEmailV1Errors, MailControllerSendTestEmailV1Responses, MasterDataControllerListAreasV1Data, MasterDataControllerListAreasV1Responses, MasterDataControllerListContractorsV1Data, MasterDataControllerListContractorsV1Responses, MasterDataControllerListValuesV1Data, MasterDataControllerListValuesV1Responses, NotificationControllerListV1Data, NotificationControllerListV1Responses, NotificationControllerMarkAllReadV1Data, NotificationControllerMarkAllReadV1Responses, NotificationControllerMarkReadV1Data, NotificationControllerMarkReadV1Errors, NotificationControllerRegisterDeviceTokenV1Data, NotificationControllerRegisterDeviceTokenV1Responses, NotificationControllerRemoveDeviceTokenV1Data, NotificationControllerRemoveDeviceTokenV1Responses, NotificationControllerUnreadCountV1Data, NotificationControllerUnreadCountV1Responses, PostApiAuthCallbackByIdData, PostApiAuthCallbackByIdErrors, PostApiAuthGetAccessTokenData, PostApiAuthGetAccessTokenErrors, PostApiAuthGetAccessTokenResponses, PostApiAuthOrganizationAcceptInvitationData, PostApiAuthOrganizationAcceptInvitationErrors, PostApiAuthOrganizationAcceptInvitationResponses, PostApiAuthOrganizationCancelInvitationData, PostApiAuthOrganizationCancelInvitationErrors, PostApiAuthOrganizationCheckSlugData, PostApiAuthOrganizationCheckSlugErrors, PostApiAuthOrganizationCreateData, PostApiAuthOrganizationCreateErrors, PostApiAuthOrganizationCreateResponses, PostApiAuthOrganizationDeleteData, PostApiAuthOrganizationDeleteErrors, PostApiAuthOrganizationDeleteResponses, PostApiAuthOrganizationHasPermissionData, PostApiAuthOrganizationHasPermissionErrors, PostApiAuthOrganizationHasPermissionResponses, PostApiAuthOrganizationLeaveData, PostApiAuthOrganizationLeaveErrors, PostApiAuthOrganizationRejectInvitationData, PostApiAuthOrganizationRejectInvitationErrors, PostApiAuthOrganizationRejectInvitationResponses, PostApiAuthOrganizationRemoveMemberData, PostApiAuthOrganizationRemoveMemberErrors, PostApiAuthOrganizationRemoveMemberResponses, PostApiAuthOrganizationUpdateData, PostApiAuthOrganizationUpdateErrors, PostApiAuthOrganizationUpdateResponses, PostApiAuthRefreshTokenData, PostApiAuthRefreshTokenErrors, PostApiAuthRefreshTokenResponses, PostApiAuthRevokeOtherSessionsData, PostApiAuthRevokeOtherSessionsErrors, PostApiAuthRevokeOtherSessionsResponses, PostApiAuthRevokeSessionData, PostApiAuthRevokeSessionErrors, PostApiAuthRevokeSessionResponses, PostApiAuthRevokeSessionsData, PostApiAuthRevokeSessionsErrors, PostApiAuthRevokeSessionsResponses, PostApiAuthUnlinkAccountData, PostApiAuthUnlinkAccountErrors, PostApiAuthUnlinkAccountResponses, ProjectsControllerCreateV1Data, ProjectsControllerCreateV1Errors, ProjectsControllerCreateV1Responses, ProjectsControllerFindAllPaginatedV1Data, ProjectsControllerFindAllPaginatedV1Responses, ProjectsControllerFindAllV1Data, ProjectsControllerFindAllV1Responses, ProjectsControllerFindOneV1Data, ProjectsControllerFindOneV1Errors, ProjectsControllerFindOneV1Responses, ProjectsControllerRemoveV1Data, ProjectsControllerRemoveV1Errors, ProjectsControllerUpdateV1Data, ProjectsControllerUpdateV1Errors, ProjectsControllerUpdateV1Responses, RbacExampleControllerAnyMemberV1Data, RbacExampleControllerAnyMemberV1Errors, RbacExampleControllerApproverV1Data, RbacExampleControllerApproverV1Errors, RbacExampleControllerContractorV1Data, RbacExampleControllerContractorV1Errors, RbacExampleControllerIssuerV1Data, RbacExampleControllerIssuerV1Errors, RbacExampleControllerMeV1Data, RbacExampleControllerMeV1Errors, RbacExampleControllerPublicRouteV1Data, RbacExampleControllerPublicRouteV1Responses, RbacExampleControllerSuperadminV1Data, RbacExampleControllerSuperadminV1Errors, RequestPasswordResetData, RequestPasswordResetErrors, RequestPasswordResetResponses, ResetPasswordCallbackData, ResetPasswordCallbackErrors, ResetPasswordCallbackResponses, ResetPasswordData, ResetPasswordErrors, ResetPasswordResponses, SendVerificationEmailData, SendVerificationEmailErrors, SendVerificationEmailResponses, SetActiveOrganizationData, SetActiveOrganizationErrors, SetActiveOrganizationResponses, SignInEmailData, SignInEmailErrors, SignInEmailResponses, SignOutData, SignOutErrors, SignOutResponses, SignUpWithEmailAndPasswordData, SignUpWithEmailAndPasswordErrors, SignUpWithEmailAndPasswordResponses, SocialSignInData, SocialSignInErrors, SocialSignInResponses, UpdateOrganizationMemberRoleData, UpdateOrganizationMemberRoleErrors, UpdateOrganizationMemberRoleResponses, UpdateSessionData, UpdateSessionErrors, UpdateSessionResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, VerifyPasswordData, VerifyPasswordErrors, VerifyPasswordResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -18,11 +18,29 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
 
+export class Mail {
+    /**
+     * Send a test email to verify the configured SMTP transport
+     *
+     * Requires an authenticated SUPERADMIN with an active organization. The message is sent to the address supplied in the request body.
+     */
+    public static mailControllerSendTestEmailV1<ThrowOnError extends boolean = false>(options: Options<MailControllerSendTestEmailV1Data, ThrowOnError>): RequestResult<MailControllerSendTestEmailV1Responses, MailControllerSendTestEmailV1Errors, ThrowOnError> {
+        return (options.client ?? client).post<MailControllerSendTestEmailV1Responses, MailControllerSendTestEmailV1Errors, ThrowOnError>({
+            url: '/api/v1/admin/mail/test',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
 export class Health {
     public static healthControllerHealthCheckV1<ThrowOnError extends boolean = false>(options: Options<HealthControllerHealthCheckV1Data, ThrowOnError>): RequestResult<HealthControllerHealthCheckV1Responses, HealthControllerHealthCheckV1Errors, ThrowOnError> {
         return (options.client ?? client).get<HealthControllerHealthCheckV1Responses, HealthControllerHealthCheckV1Errors, ThrowOnError>({ url: '/api/v1/health', ...options });
     }
-    
+
     public static healthControllerAppInfoV1<ThrowOnError extends boolean = false>(options: Options<HealthControllerAppInfoV1Data, ThrowOnError>): RequestResult<HealthControllerAppInfoV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<HealthControllerAppInfoV1Responses, unknown, ThrowOnError>({ url: '/api/v1/health/info', ...options });
     }
@@ -32,7 +50,6 @@ export class Files {
     public static filesControllerUploadFileV1<ThrowOnError extends boolean = false>(options: Options<FilesControllerUploadFileV1Data, ThrowOnError>): RequestResult<FilesControllerUploadFileV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<FilesControllerUploadFileV1Responses, unknown, ThrowOnError>({
             ...formDataBodySerializer,
-            security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/files/upload',
             ...options,
             headers: {
@@ -41,7 +58,7 @@ export class Files {
             }
         });
     }
-    
+
     public static filesControllerUploadMultipleFilesV1<ThrowOnError extends boolean = false>(options: Options<FilesControllerUploadMultipleFilesV1Data, ThrowOnError>): RequestResult<FilesControllerUploadMultipleFilesV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<FilesControllerUploadMultipleFilesV1Responses, unknown, ThrowOnError>({
             ...formDataBodySerializer,
@@ -54,7 +71,7 @@ export class Files {
             }
         });
     }
-    
+
     public static filesControllerGetPresignedUrlV1<ThrowOnError extends boolean = false>(options: Options<FilesControllerGetPresignedUrlV1Data, ThrowOnError>): RequestResult<FilesControllerGetPresignedUrlV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<FilesControllerGetPresignedUrlV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -62,7 +79,7 @@ export class Files {
             ...options
         });
     }
-    
+
     public static filesControllerFindAllPaginatedV1<ThrowOnError extends boolean = false>(options: Options<FilesControllerFindAllPaginatedV1Data, ThrowOnError>): RequestResult<FilesControllerFindAllPaginatedV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<FilesControllerFindAllPaginatedV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -70,7 +87,7 @@ export class Files {
             ...options
         });
     }
-    
+
     /**
      * Delete a file in storage and database
      *
@@ -83,7 +100,7 @@ export class Files {
             ...options
         });
     }
-    
+
     public static filesControllerFindOneV1<ThrowOnError extends boolean = false>(options: Options<FilesControllerFindOneV1Data, ThrowOnError>): RequestResult<FilesControllerFindOneV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<FilesControllerFindOneV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -91,7 +108,7 @@ export class Files {
             ...options
         });
     }
-    
+
     /**
      * Update a file in storage and database
      *
@@ -109,7 +126,7 @@ export class Files {
             }
         });
     }
-    
+
     /**
      * Create a short-lived download link for a file
      *
@@ -135,7 +152,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Returns the current session (any signed-in user)
      */
@@ -146,7 +163,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Client organization SUPERADMIN (or organization owner) only
      */
@@ -157,7 +174,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Client organization INITIATOR (or organization owner) only
      */
@@ -168,7 +185,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Client organization APPROVER (or organization owner) only
      */
@@ -179,7 +196,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Contractor organization CONTRACTOR (or organization owner) only
      */
@@ -190,7 +207,7 @@ export class RbacExamples {
             ...options
         });
     }
-    
+
     /**
      * Any organization member with an active organization
      */
@@ -214,7 +231,7 @@ export class Projects {
             ...options
         });
     }
-    
+
     /**
      * Create a project (SUPERADMIN only)
      */
@@ -229,7 +246,18 @@ export class Projects {
             }
         });
     }
-    
+
+    /**
+     * List accessible projects using pagination
+     */
+    public static projectsControllerFindAllPaginatedV1<ThrowOnError extends boolean = false>(options: Options<ProjectsControllerFindAllPaginatedV1Data, ThrowOnError>): RequestResult<ProjectsControllerFindAllPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<ProjectsControllerFindAllPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/projects/paginated',
+            ...options
+        });
+    }
+
     /**
      * Soft-delete a project (SUPERADMIN only)
      */
@@ -240,7 +268,7 @@ export class Projects {
             ...options
         });
     }
-    
+
     /**
      * Get a project by ID
      */
@@ -251,7 +279,7 @@ export class Projects {
             ...options
         });
     }
-    
+
     /**
      * Update a project (SUPERADMIN only)
      */
@@ -279,7 +307,7 @@ export class ProjectInvitations {
             ...options
         });
     }
-    
+
     /**
      * Invite a user by email to an organization and one or more projects (SUPERADMIN only)
      */
@@ -294,14 +322,25 @@ export class ProjectInvitations {
             }
         });
     }
-    
+
+    /**
+     * List project invitations using pagination
+     */
+    public static invitationsControllerFindAllPaginatedV1<ThrowOnError extends boolean = false>(options: Options<InvitationsControllerFindAllPaginatedV1Data, ThrowOnError>): RequestResult<InvitationsControllerFindAllPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<InvitationsControllerFindAllPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/invitations/paginated',
+            ...options
+        });
+    }
+
     /**
      * Preview an invitation before accepting it
      */
     public static invitationsControllerPreviewV1<ThrowOnError extends boolean = false>(options: Options<InvitationsControllerPreviewV1Data, ThrowOnError>): RequestResult<InvitationsControllerPreviewV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<InvitationsControllerPreviewV1Responses, unknown, ThrowOnError>({ url: '/api/v1/invitations/preview/{token}', ...options });
     }
-    
+
     /**
      * Replace an invitation token and resend the email
      */
@@ -312,7 +351,7 @@ export class ProjectInvitations {
             ...options
         });
     }
-    
+
     /**
      * Revoke a pending invitation
      */
@@ -323,7 +362,7 @@ export class ProjectInvitations {
             ...options
         });
     }
-    
+
     /**
      * Accept an invitation. New users set their password here; existing users confirm their password.
      */
@@ -347,7 +386,7 @@ export class AdministrationUsers {
             ...options
         });
     }
-    
+
     public static adminUsersControllerCreateV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerCreateV1Data, ThrowOnError>): RequestResult<AdminUsersControllerCreateV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<AdminUsersControllerCreateV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -359,7 +398,15 @@ export class AdministrationUsers {
             }
         });
     }
-    
+
+    public static adminUsersControllerListPaginatedV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerListPaginatedV1Data, ThrowOnError>): RequestResult<AdminUsersControllerListPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminUsersControllerListPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/users/paginated',
+            ...options
+        });
+    }
+
     public static adminUsersControllerGetV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerGetV1Data, ThrowOnError>): RequestResult<AdminUsersControllerGetV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).get<AdminUsersControllerGetV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -367,7 +414,7 @@ export class AdministrationUsers {
             ...options
         });
     }
-    
+
     public static adminUsersControllerUpdateV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerUpdateV1Data, ThrowOnError>): RequestResult<AdminUsersControllerUpdateV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).patch<AdminUsersControllerUpdateV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -379,7 +426,7 @@ export class AdministrationUsers {
             }
         });
     }
-    
+
     public static adminUsersControllerActivateV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerActivateV1Data, ThrowOnError>): RequestResult<AdminUsersControllerActivateV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<AdminUsersControllerActivateV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -387,11 +434,260 @@ export class AdministrationUsers {
             ...options
         });
     }
-    
+
     public static adminUsersControllerDeactivateV1<ThrowOnError extends boolean = false>(options: Options<AdminUsersControllerDeactivateV1Data, ThrowOnError>): RequestResult<AdminUsersControllerDeactivateV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<AdminUsersControllerDeactivateV1Responses, unknown, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/admin/users/{id}/deactivate',
+            ...options
+        });
+    }
+}
+
+export class AdministrationOrganizations {
+    public static adminOrganizationsControllerListV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerListV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerListV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminOrganizationsControllerListV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations',
+            ...options
+        });
+    }
+
+    public static adminOrganizationsControllerCreateV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerCreateV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerCreateV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminOrganizationsControllerCreateV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    public static adminOrganizationsControllerListPaginatedV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerListPaginatedV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerListPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminOrganizationsControllerListPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations/paginated',
+            ...options
+        });
+    }
+
+    public static adminOrganizationsControllerGetV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerGetV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerGetV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminOrganizationsControllerGetV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations/{id}',
+            ...options
+        });
+    }
+
+    public static adminOrganizationsControllerUpdateV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerUpdateV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerUpdateV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).patch<AdminOrganizationsControllerUpdateV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    public static adminOrganizationsControllerActivateV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerActivateV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerActivateV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminOrganizationsControllerActivateV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations/{id}/activate',
+            ...options
+        });
+    }
+
+    public static adminOrganizationsControllerDeactivateV1<ThrowOnError extends boolean = false>(options: Options<AdminOrganizationsControllerDeactivateV1Data, ThrowOnError>): RequestResult<AdminOrganizationsControllerDeactivateV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminOrganizationsControllerDeactivateV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/organizations/{id}/deactivate',
+            ...options
+        });
+    }
+}
+
+export class AdministrationMasterData {
+    /**
+     * List all Areas, including inactive values, for Super Admin
+     */
+    public static adminMasterDataControllerListAreasV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerListAreasV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerListAreasV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminMasterDataControllerListAreasV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas',
+            ...options
+        });
+    }
+
+    /**
+     * Create an Area, Sub-area, or Sub-sub-area
+     */
+    public static adminMasterDataControllerCreateAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerCreateAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerCreateAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerCreateAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    /**
+     * List Areas, including inactive values, using pagination
+     */
+    public static adminMasterDataControllerListAreasPaginatedV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerListAreasPaginatedV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerListAreasPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminMasterDataControllerListAreasPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/paginated',
+            ...options
+        });
+    }
+
+    /**
+     * Delete an unused leaf Area
+     */
+    public static adminMasterDataControllerDeleteAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerDeleteAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerDeleteAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).delete<AdminMasterDataControllerDeleteAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/{id}',
+            ...options
+        });
+    }
+
+    /**
+     * Read an Area and its parent link
+     */
+    public static adminMasterDataControllerGetAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerGetAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerGetAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminMasterDataControllerGetAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/{id}',
+            ...options
+        });
+    }
+
+    /**
+     * Update an Area, including its coordinates and parent
+     */
+    public static adminMasterDataControllerUpdateAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerUpdateAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerUpdateAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).patch<AdminMasterDataControllerUpdateAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    /**
+     * Activate an Area under an active parent
+     */
+    public static adminMasterDataControllerActivateAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerActivateAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerActivateAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerActivateAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/{id}/activate',
+            ...options
+        });
+    }
+
+    /**
+     * Deactivate an Area and its descendants
+     */
+    public static adminMasterDataControllerDeactivateAreaV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerDeactivateAreaV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerDeactivateAreaV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerDeactivateAreaV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/areas/{id}/deactivate',
+            ...options
+        });
+    }
+
+    /**
+     * List values for a finding master-data type
+     */
+    public static adminMasterDataControllerListMasterValuesV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerListMasterValuesV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerListMasterValuesV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminMasterDataControllerListMasterValuesV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}',
+            ...options
+        });
+    }
+
+    /**
+     * Create a finding master-data value
+     */
+    public static adminMasterDataControllerCreateMasterValueV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerCreateMasterValueV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerCreateMasterValueV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerCreateMasterValueV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    /**
+     * List values for a finding master-data type using pagination
+     */
+    public static adminMasterDataControllerListMasterValuesPaginatedV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerListMasterValuesPaginatedV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerListMasterValuesPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<AdminMasterDataControllerListMasterValuesPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}/paginated',
+            ...options
+        });
+    }
+
+    /**
+     * Delete an unused finding master-data value
+     */
+    public static adminMasterDataControllerDeleteMasterValueV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerDeleteMasterValueV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerDeleteMasterValueV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).delete<AdminMasterDataControllerDeleteMasterValueV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}/{id}',
+            ...options
+        });
+    }
+
+    /**
+     * Update a finding master-data value
+     */
+    public static adminMasterDataControllerUpdateMasterValueV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerUpdateMasterValueV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerUpdateMasterValueV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).patch<AdminMasterDataControllerUpdateMasterValueV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+
+    /**
+     * Activate a finding master-data value
+     */
+    public static adminMasterDataControllerActivateMasterValueV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerActivateMasterValueV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerActivateMasterValueV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerActivateMasterValueV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}/{id}/activate',
+            ...options
+        });
+    }
+
+    /**
+     * Deactivate a finding master-data value
+     */
+    public static adminMasterDataControllerDeactivateMasterValueV1<ThrowOnError extends boolean = false>(options: Options<AdminMasterDataControllerDeactivateMasterValueV1Data, ThrowOnError>): RequestResult<AdminMasterDataControllerDeactivateMasterValueV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).post<AdminMasterDataControllerDeactivateMasterValueV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/master-values/{type}/{id}/deactivate',
             ...options
         });
     }
@@ -408,7 +704,7 @@ export class Findings {
             ...options
         });
     }
-    
+
     /**
      * Create a new finding or draft with main category and subcategory
      */
@@ -424,7 +720,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Create a corrected Draft linked to a rejected finding with fresh record number and -R{n} tag
      */
@@ -435,7 +731,7 @@ export class Findings {
             ...options
         });
     }
-    
+
     /**
      * List the members that may become the Super Approver of a finding
      */
@@ -446,7 +742,7 @@ export class Findings {
             ...options
         });
     }
-    
+
     /**
      * Get finding details with comments, workflow history, target history, and days open
      */
@@ -457,7 +753,7 @@ export class Findings {
             ...options
         });
     }
-    
+
     /**
      * Update an owned finding draft or returned finding record
      */
@@ -472,7 +768,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Submit finding draft for approval
      */
@@ -487,7 +783,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Approve submitted finding with electronic signature and route to contractor
      */
@@ -502,7 +798,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Return submitted finding to Initiator with mandatory reason
      */
@@ -517,7 +813,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Return contractor response for revision with mandatory verification comments
      */
@@ -532,7 +828,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Reject submitted finding with 20+ character reason
      */
@@ -547,7 +843,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Submit contractor corrective and preventive response
      */
@@ -562,7 +858,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Request target date extension (retains current target until approved)
      */
@@ -577,7 +873,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Approve or reject a pending target date extension request
      */
@@ -592,7 +888,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Accept response and close finding with verifier signature and completion timestamp
      */
@@ -607,9 +903,9 @@ export class Findings {
             }
         });
     }
-    
+
     /**
-     * Assign the verification and closure of a finding to an Approver as its Super Approver
+     * Allow the finding Issuer to assign or reassign its finding-specific Super-Approver
      */
     public static findingsControllerAssignSuperApproverV1<ThrowOnError extends boolean = false>(options: Options<FindingsControllerAssignSuperApproverV1Data, ThrowOnError>): RequestResult<FindingsControllerAssignSuperApproverV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<FindingsControllerAssignSuperApproverV1Responses, unknown, ThrowOnError>({
@@ -622,9 +918,9 @@ export class Findings {
             }
         });
     }
-    
+
     /**
-     * Withdraw finding (Approver or Super-Approver only, requires mandatory reason)
+     * Withdraw finding (currently assigned Super-Approver only, requires mandatory reason)
      */
     public static findingsControllerWithdrawV1<ThrowOnError extends boolean = false>(options: Options<FindingsControllerWithdrawV1Data, ThrowOnError>): RequestResult<FindingsControllerWithdrawV1Responses, unknown, ThrowOnError> {
         return (options.client ?? client).post<FindingsControllerWithdrawV1Responses, unknown, ThrowOnError>({
@@ -637,7 +933,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Add a discussion comment to an accessible finding
      */
@@ -652,7 +948,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Attach evidence to an existing finding
      */
@@ -668,7 +964,7 @@ export class Findings {
             }
         });
     }
-    
+
     /**
      * Store the freehand annotations drawn over an evidence photograph
      */
@@ -696,7 +992,7 @@ export class Notifications {
             ...options
         });
     }
-    
+
     /**
      * Count unread notifications
      */
@@ -707,7 +1003,7 @@ export class Notifications {
             ...options
         });
     }
-    
+
     /**
      * Mark one notification as read
      */
@@ -718,7 +1014,7 @@ export class Notifications {
             ...options
         });
     }
-    
+
     /**
      * Mark every notification as read
      */
@@ -729,7 +1025,7 @@ export class Notifications {
             ...options
         });
     }
-    
+
     /**
      * Register or refresh an FCM device token
      */
@@ -744,7 +1040,7 @@ export class Notifications {
             }
         });
     }
-    
+
     /**
      * Remove an FCM device token
      */
@@ -768,7 +1064,7 @@ export class FindingsCategories {
             ...options
         });
     }
-    
+
     /**
      * Create a finding category or subcategory (SUPERADMIN only)
      */
@@ -783,7 +1079,18 @@ export class FindingsCategories {
             }
         });
     }
-    
+
+    /**
+     * List finding categories and subcategories using pagination
+     */
+    public static findingsCategoriesControllerListPaginatedV1<ThrowOnError extends boolean = false>(options: Options<FindingsCategoriesControllerListPaginatedV1Data, ThrowOnError>): RequestResult<FindingsCategoriesControllerListPaginatedV1Responses, unknown, ThrowOnError> {
+        return (options.client ?? client).get<FindingsCategoriesControllerListPaginatedV1Responses, unknown, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/findings/categories/paginated',
+            ...options
+        });
+    }
+
     /**
      * Get a finding category by ID (Accessible to all authenticated users)
      */
@@ -794,7 +1101,7 @@ export class FindingsCategories {
             ...options
         });
     }
-    
+
     /**
      * Update a finding category (SUPERADMIN only)
      */
@@ -809,7 +1116,7 @@ export class FindingsCategories {
             }
         });
     }
-    
+
     /**
      * Activate a finding category (SUPERADMIN only)
      */
@@ -820,7 +1127,7 @@ export class FindingsCategories {
             ...options
         });
     }
-    
+
     /**
      * Deactivate a finding category (SUPERADMIN only)
      */
@@ -844,7 +1151,7 @@ export class MasterData {
             ...options
         });
     }
-    
+
     /**
      * List the active master values such as finding types and consequences
      */
@@ -855,7 +1162,7 @@ export class MasterData {
             ...options
         });
     }
-    
+
     /**
      * List the contractor organizations an external finding can be assigned to
      */
@@ -884,7 +1191,7 @@ export class FindingsLifecycle {
             }
         });
     }
-    
+
     /**
      * Update cycle response and submit additional proof documents (multipart/form-data)
      */
@@ -913,7 +1220,7 @@ export class InternalResponderPools {
             ...options
         });
     }
-    
+
     /**
      * Atomically claim an internal pool finding
      */
@@ -937,7 +1244,7 @@ export class Analytics__Dashboards {
             ...options
         });
     }
-    
+
     /**
      * Get scoped HSE finding chart breakdown data for dashboards
      */
@@ -965,7 +1272,7 @@ export class Default {
             }
         });
     }
-    
+
     public static getApiAuthCallbackById<ThrowOnError extends boolean = false>(options: Options<GetApiAuthCallbackByIdData, ThrowOnError>): RequestResult<unknown, GetApiAuthCallbackByIdErrors, ThrowOnError> {
         return (options.client ?? client).get<unknown, GetApiAuthCallbackByIdErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -973,7 +1280,7 @@ export class Default {
             ...options
         });
     }
-    
+
     public static postApiAuthCallbackById<ThrowOnError extends boolean = false>(options: Options<PostApiAuthCallbackByIdData, ThrowOnError>): RequestResult<unknown, PostApiAuthCallbackByIdErrors, ThrowOnError> {
         return (options.client ?? client).post<unknown, PostApiAuthCallbackByIdErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -985,7 +1292,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Get the current session
      */
@@ -996,7 +1303,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Get the current session
      */
@@ -1011,7 +1318,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Sign out the current user
      */
@@ -1026,7 +1333,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Sign up a user using email and password
      */
@@ -1041,7 +1348,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Sign in with email and password
      */
@@ -1056,7 +1363,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Reset the password for a user
      */
@@ -1071,7 +1378,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Verify the current user's password
      */
@@ -1086,7 +1393,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Verify the email of the user
      */
@@ -1097,7 +1404,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Send a verification email to the user
      */
@@ -1112,7 +1419,7 @@ export class Default {
             }
         });
     }
-    
+
     public static changeEmail<ThrowOnError extends boolean = false>(options: Options<ChangeEmailData, ThrowOnError>): RequestResult<ChangeEmailResponses, ChangeEmailErrors, ThrowOnError> {
         return (options.client ?? client).post<ChangeEmailResponses, ChangeEmailErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1124,7 +1431,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Change the password of the user
      */
@@ -1139,7 +1446,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Update the current session
      */
@@ -1154,7 +1461,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Update the current user
      */
@@ -1169,7 +1476,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Delete the user
      */
@@ -1184,7 +1491,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Send a password reset email to the user
      */
@@ -1199,7 +1506,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Redirects the user to the callback URL with the token
      */
@@ -1210,7 +1517,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * List all active sessions for the user
      */
@@ -1221,7 +1528,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Revoke a single session
      */
@@ -1236,7 +1543,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Revoke all sessions for the user
      */
@@ -1251,7 +1558,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Revoke all other sessions for the user except the current one
      */
@@ -1266,7 +1573,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Link a social account to the user
      */
@@ -1281,7 +1588,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * List all accounts linked to the user
      */
@@ -1292,7 +1599,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Callback to complete user deletion with verification token
      */
@@ -1303,7 +1610,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Unlink an account
      */
@@ -1318,7 +1625,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Refresh the access token using a refresh token
      */
@@ -1333,7 +1640,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Get a valid access token, doing a refresh if needed
      */
@@ -1348,7 +1655,7 @@ export class Default {
             }
         });
     }
-    
+
     /**
      * Get the account info provided by the provider
      */
@@ -1359,7 +1666,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Check if the API is working
      */
@@ -1370,7 +1677,7 @@ export class Default {
             ...options
         });
     }
-    
+
     /**
      * Displays an error page
      */
@@ -1398,7 +1705,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Update an organization
      */
@@ -1413,7 +1720,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Delete an organization
      */
@@ -1428,7 +1735,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Set the active organization
      */
@@ -1443,7 +1750,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Get the organization metadata
      */
@@ -1454,7 +1761,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * Get the full organization
      */
@@ -1465,7 +1772,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * List all organizations
      */
@@ -1476,7 +1783,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * Create an invitation to an organization
      */
@@ -1491,7 +1798,7 @@ export class Organization {
             }
         });
     }
-    
+
     public static postApiAuthOrganizationCancelInvitation<ThrowOnError extends boolean = false>(options: Options<PostApiAuthOrganizationCancelInvitationData, ThrowOnError>): RequestResult<unknown, PostApiAuthOrganizationCancelInvitationErrors, ThrowOnError> {
         return (options.client ?? client).post<unknown, PostApiAuthOrganizationCancelInvitationErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1503,7 +1810,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Accept an invitation to an organization
      */
@@ -1518,7 +1825,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Get an invitation by ID
      */
@@ -1529,7 +1836,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * Reject an invitation to an organization
      */
@@ -1544,7 +1851,7 @@ export class Organization {
             }
         });
     }
-    
+
     public static getApiAuthOrganizationListInvitations<ThrowOnError extends boolean = false>(options?: Options<GetApiAuthOrganizationListInvitationsData, ThrowOnError>): RequestResult<unknown, GetApiAuthOrganizationListInvitationsErrors, ThrowOnError> {
         return (options?.client ?? client).get<unknown, GetApiAuthOrganizationListInvitationsErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1552,7 +1859,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * Get the member details of the active organization
      */
@@ -1563,7 +1870,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     public static postApiAuthOrganizationCheckSlug<ThrowOnError extends boolean = false>(options: Options<PostApiAuthOrganizationCheckSlugData, ThrowOnError>): RequestResult<unknown, PostApiAuthOrganizationCheckSlugErrors, ThrowOnError> {
         return (options.client ?? client).post<unknown, PostApiAuthOrganizationCheckSlugErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1575,7 +1882,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Remove a member from an organization
      */
@@ -1590,7 +1897,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * Update the role of a member in an organization
      */
@@ -1605,7 +1912,7 @@ export class Organization {
             }
         });
     }
-    
+
     public static postApiAuthOrganizationLeave<ThrowOnError extends boolean = false>(options: Options<PostApiAuthOrganizationLeaveData, ThrowOnError>): RequestResult<unknown, PostApiAuthOrganizationLeaveErrors, ThrowOnError> {
         return (options.client ?? client).post<unknown, PostApiAuthOrganizationLeaveErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1617,7 +1924,7 @@ export class Organization {
             }
         });
     }
-    
+
     /**
      * List all invitations a user has received
      */
@@ -1628,7 +1935,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     public static getApiAuthOrganizationListMembers<ThrowOnError extends boolean = false>(options?: Options<GetApiAuthOrganizationListMembersData, ThrowOnError>): RequestResult<unknown, GetApiAuthOrganizationListMembersErrors, ThrowOnError> {
         return (options?.client ?? client).get<unknown, GetApiAuthOrganizationListMembersErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1636,7 +1943,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     public static getApiAuthOrganizationGetActiveMemberRole<ThrowOnError extends boolean = false>(options?: Options<GetApiAuthOrganizationGetActiveMemberRoleData, ThrowOnError>): RequestResult<unknown, GetApiAuthOrganizationGetActiveMemberRoleErrors, ThrowOnError> {
         return (options?.client ?? client).get<unknown, GetApiAuthOrganizationGetActiveMemberRoleErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
@@ -1644,7 +1951,7 @@ export class Organization {
             ...options
         });
     }
-    
+
     /**
      * Check if the user has permission
      */

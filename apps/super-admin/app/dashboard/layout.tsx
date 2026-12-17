@@ -23,7 +23,7 @@ const NAVIGATION: DashboardNav = {
     organizations: '/dashboard/admin/organizations',
     projects: '/dashboard/admin/projects',
     areas: '/dashboard/admin/areas',
-    projectPhases: '/dashboard/admin/project-phases',
+    masterValues: '/dashboard/admin/master-values',
     users: '/dashboard/admin/users',
     categories: '/dashboard/admin/categories',
     invitations: '/dashboard/admin/invitations',
