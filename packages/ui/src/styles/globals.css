@@ -7,6 +7,12 @@
 @source "../../../components/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
+@media (min-width: 64rem) and (max-width: 99.99rem) {
+    html {
+        font-size: 120.25%;
+    }
+}
+
 :root {
     --background: oklch(1.0000 0 0);
     --foreground: oklch(0.2697 0 0);
