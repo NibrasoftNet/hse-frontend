@@ -7,6 +7,7 @@ import { Button } from '@workspace/ui/components/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@workspace/ui/components/card';
 import { Input } from '@workspace/ui/components/input';
 import { Label } from '@workspace/ui/components/label';
+import { PasswordInput, PasswordRequirements } from '@workspace/ui/components/forms/password-input';
 
 export type InvitationDetails = {
   email: string;
@@ -78,19 +79,20 @@ export function SignUpForm({
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor="new-password">Create password</Label>
-            <Input
+            <PasswordInput
               id="new-password"
               name="new-password"
-              type="password"
               autoComplete="new-password"
               minLength={8}
+              maxLength={128}
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               disabled={pending}
             />
+            <PasswordRequirements />
             <p className="text-muted-foreground text-xs">
-              Use 8 to 128 characters. Existing users enter their current password.
+              Existing users enter their current password.
             </p>
           </div>
           <Button type="submit" disabled={pending}>

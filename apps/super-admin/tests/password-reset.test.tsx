@@ -76,6 +76,16 @@ describe("password reset forms", () => {
     ).toBeInTheDocument()
   })
 
+  it("shows the password requirements before a reset", () => {
+    render(<PasswordResetForm token="reset-token" />)
+
+    expect(
+      screen.getByText(
+        /8–128 characters.*uppercase.*lowercase.*special character/i
+      )
+    ).toBeInTheDocument()
+  })
+
   it("shows a recovery link when the email token is invalid", () => {
     render(<PasswordResetForm invalidLink />)
 

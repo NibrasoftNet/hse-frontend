@@ -15,8 +15,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card"
-import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
+import {
+  PasswordInput,
+  PasswordRequirements,
+} from "@workspace/ui/components/forms/password-input"
 
 export function PasswordResetForm({
   token,
@@ -108,10 +111,9 @@ export function PasswordResetForm({
             ) : null}
             <div className="flex flex-col gap-2">
               <Label htmlFor="new-password">New password</Label>
-              <Input
+              <PasswordInput
                 id="new-password"
                 name="newPassword"
-                type="password"
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={128}
@@ -120,13 +122,13 @@ export function PasswordResetForm({
                 onChange={(event) => setPassword(event.target.value)}
                 disabled={pending}
               />
+              <PasswordRequirements />
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="confirm-password">Confirm new password</Label>
-              <Input
+              <PasswordInput
                 id="confirm-password"
                 name="confirmPassword"
-                type="password"
                 autoComplete="new-password"
                 minLength={8}
                 maxLength={128}

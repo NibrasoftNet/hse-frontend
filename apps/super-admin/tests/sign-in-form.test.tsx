@@ -11,6 +11,13 @@ describe("SignInForm", () => {
 
     await user.type(screen.getByLabelText("Email address"), "user@example.com")
     await user.type(screen.getByLabelText("Password"), "Password123!")
+    await user.click(screen.getByRole("button", { name: "Show password" }))
+    expect(screen.getByLabelText("Password")).toHaveAttribute("type", "text")
+    await user.click(screen.getByRole("button", { name: "Hide password" }))
+    expect(screen.getByLabelText("Password")).toHaveAttribute(
+      "type",
+      "password"
+    )
     await user.click(screen.getByRole("button", { name: "Sign in" }))
 
     expect(onSubmit).toHaveBeenCalledWith("user@example.com", "Password123!")

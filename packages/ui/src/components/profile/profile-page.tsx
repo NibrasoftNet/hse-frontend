@@ -22,6 +22,10 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
+import {
+  PasswordInput,
+  PasswordRequirements,
+} from "@workspace/ui/components/forms/password-input"
 import { LogoUploadArea } from "@workspace/ui/components/logo-upload-area"
 import {
   Tabs,
@@ -349,9 +353,8 @@ export function ProfilePage({ className }: ProfilePageProps) {
                     <FieldLabel htmlFor="current-password">
                       Current password
                     </FieldLabel>
-                    <Input
+                    <PasswordInput
                       id="current-password"
-                      type="password"
                       value={currentPassword}
                       onChange={(event) =>
                         setCurrentPassword(event.target.value)
@@ -363,31 +366,31 @@ export function ProfilePage({ className }: ProfilePageProps) {
 
                   <Field>
                     <FieldLabel htmlFor="new-password">New password</FieldLabel>
-                    <Input
+                    <PasswordInput
                       id="new-password"
-                      type="password"
                       value={newPassword}
                       onChange={(event) => setNewPassword(event.target.value)}
                       autoComplete="new-password"
+                      minLength={MINIMUM_PASSWORD_LENGTH}
+                      maxLength={128}
                       required
                     />
-                    <FieldDescription>
-                      At least {MINIMUM_PASSWORD_LENGTH} characters.
-                    </FieldDescription>
+                    <PasswordRequirements />
                   </Field>
 
                   <Field>
                     <FieldLabel htmlFor="confirm-password">
                       Confirm new password
                     </FieldLabel>
-                    <Input
+                    <PasswordInput
                       id="confirm-password"
-                      type="password"
                       value={confirmPassword}
                       onChange={(event) =>
                         setConfirmPassword(event.target.value)
                       }
                       autoComplete="new-password"
+                      minLength={MINIMUM_PASSWORD_LENGTH}
+                      maxLength={128}
                       required
                     />
                   </Field>

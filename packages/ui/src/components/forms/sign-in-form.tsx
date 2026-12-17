@@ -16,6 +16,7 @@ import {
 } from "@workspace/ui/components/card"
 import { Input } from "@workspace/ui/components/input"
 import { Label } from "@workspace/ui/components/label"
+import { PasswordInput } from "@workspace/ui/components/forms/password-input"
 
 export type SignInFormProps = {
   onSubmit: (email: string, password: string) => Promise<void>
@@ -76,10 +77,9 @@ export function SignInForm({
                 Forgot password?
               </a>
             </div>
-            <Input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               autoComplete="current-password"
               required
               value={password}

@@ -63,7 +63,10 @@ export type InvitationFormValues = z.infer<typeof invitationSchema>;
 export const userCreateSchema = z.object({
   name: z.string().trim().min(1, 'Enter a name.'),
   email: z.email('Enter a valid email address.'),
-  password: z.string().min(8, 'Use at least 8 characters.'),
+  password: z
+    .string()
+    .min(8, 'Use at least 8 characters.')
+    .max(128, 'Use no more than 128 characters.'),
   organizationId: z.string().min(1, 'Select an organization.'),
   role: roleSchema,
 });

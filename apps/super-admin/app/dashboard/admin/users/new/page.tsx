@@ -104,7 +104,7 @@ export default function NewAdminUserPage() {
               name: 'password',
               label: 'Temporary password',
               type: 'password',
-              description: 'At least 8 characters. The user can change it later.',
+              description: 'Use 8–128 characters, including uppercase, lowercase, and a special character. The user can change it later.',
               required: true,
             },
             {

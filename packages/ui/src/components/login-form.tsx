@@ -9,6 +9,7 @@ import {
   FieldSeparator,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
+import { PasswordInput } from "@workspace/ui/components/forms/password-input"
 
 export function LoginForm({
   className,
@@ -37,7 +38,7 @@ export function LoginForm({
               Forgot your password?
             </a>
           </div>
-          <Input id="password" type="password" required />
+          <PasswordInput id="password" required />
         </Field>
         <Field>
           <Button type="submit">Login</Button>

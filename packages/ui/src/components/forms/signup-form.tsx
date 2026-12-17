@@ -9,6 +9,10 @@ import {
   FieldSeparator,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
+import {
+  PasswordInput,
+  PasswordRequirements,
+} from "@workspace/ui/components/forms/password-input"
 
 export function SignupForm({
   className,
@@ -49,21 +53,21 @@ export function SignupForm({
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input
+          <PasswordInput
             id="password"
-            type="password"
+            minLength={8}
+            maxLength={128}
             required
             className="bg-background"
           />
-          <FieldDescription>
-            Must be at least 8 characters long.
-          </FieldDescription>
+          <PasswordRequirements />
         </Field>
         <Field>
           <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
-          <Input
+          <PasswordInput
             id="confirm-password"
-            type="password"
+            minLength={8}
+            maxLength={128}
             required
             className="bg-background"
           />

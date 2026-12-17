@@ -23,6 +23,7 @@ import {
   FieldLabel,
 } from "@workspace/ui/components/field"
 import { Input } from "@workspace/ui/components/input"
+import { PasswordInput } from "@workspace/ui/components/forms/password-input"
 import {
   Select,
   SelectContent,
@@ -614,6 +615,23 @@ function PermissionFormControl({
           )
         })}
       </div>
+    )
+  }
+
+  if (type === "password") {
+    return (
+      <PasswordInput
+        id={spec.name}
+        value={value === undefined || value === null ? "" : String(value)}
+        placeholder={spec.placeholder}
+        autoComplete={spec.autoComplete}
+        minLength={8}
+        maxLength={128}
+        disabled={spec.disabled}
+        aria-invalid={invalid}
+        onBlur={onBlur}
+        onChange={(event) => onChange(event.target.value)}
+      />
     )
   }
 
