@@ -70,6 +70,20 @@ describe("FcmBootstrap", () => {
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument()
   })
 
+  it("keeps the setup alert hidden while restoring an already-granted token", () => {
+    mocks.useFcmToken.mockReturnValue({
+      token: null,
+      notificationPermissionStatus: "granted",
+      isLoading: true,
+      requestPermission: mocks.requestPermission,
+      loadToken: mocks.loadToken,
+    })
+
+    render(<FcmBootstrap />)
+
+    expect(screen.queryByRole("status")).toBeNull()
+  })
+
   it("explains when Firebase environment variables are missing", () => {
     mocks.useFcmToken.mockReturnValue({
       token: null,

@@ -25,7 +25,7 @@ export function FcmBootstrap() {
     !session ||
     notificationPermissionStatus === null ||
     notificationPermissionStatus === "unsupported" ||
-    (notificationPermissionStatus === "granted" && token)
+    (notificationPermissionStatus === "granted" && (token || isLoading))
   ) {
     return null
   }
