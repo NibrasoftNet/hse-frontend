@@ -10,212 +10,664 @@ function ClientHeroIllustration() {
   return (
     <svg
       aria-hidden="true"
-      className="h-auto w-full"
+      className="h-auto w-full overflow-visible"
       fill="none"
       focusable="false"
       viewBox="0 0 560 460"
     >
-      <circle cx="280" cy="230" r="205" fill="var(--accent)" />
-      <circle cx="280" cy="230" r="164" fill="var(--background)" />
-      <rect
-        x="89"
-        y="77"
-        width="382"
-        height="306"
-        rx="18"
-        fill="var(--card)"
+      <defs>
+        <radialGradient id="client-hero-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="var(--accent)" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="client-hero-panel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--card)" />
+          <stop offset="100%" stopColor="var(--accent)" />
+        </linearGradient>
+        <linearGradient id="client-hero-primary" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--accent-foreground)" />
+        </linearGradient>
+        <linearGradient id="client-hero-bar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.38" />
+        </linearGradient>
+        <linearGradient id="client-hero-platform" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--card)" />
+          <stop offset="100%" stopColor="var(--muted)" />
+        </linearGradient>
+        <linearGradient id="client-hero-sheen" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="white" stopOpacity="0" />
+          <stop offset="50%" stopColor="white" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="client-hero-card-gloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="white" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="white" stopOpacity="0" />
+        </linearGradient>
+        <pattern
+          id="client-hero-dots"
+          width="22"
+          height="22"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="2" r="1.25" fill="var(--border)" />
+        </pattern>
+        <clipPath id="client-hero-panel-clip">
+          <rect x="116" y="82" width="330" height="236" rx="24" />
+        </clipPath>
+        <filter
+          id="client-hero-shadow"
+          x="-30%"
+          y="-30%"
+          width="160%"
+          height="180%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="16"
+            stdDeviation="16"
+            floodColor="#0b1b33"
+            floodOpacity="0.16"
+          />
+        </filter>
+        <filter
+          id="client-hero-shadow-sm"
+          x="-40%"
+          y="-40%"
+          width="180%"
+          height="200%"
+        >
+          <feDropShadow
+            dx="0"
+            dy="8"
+            stdDeviation="9"
+            floodColor="#0b1b33"
+            floodOpacity="0.14"
+          />
+        </filter>
+      </defs>
+
+      <ellipse
+        className="hero-breathe"
+        cx="280"
+        cy="232"
+        fill="url(#client-hero-halo)"
+        rx="246"
+        ry="214"
+      />
+      <ellipse
+        cx="280"
+        cy="232"
+        fill="url(#client-hero-dots)"
+        opacity="0.55"
+        rx="220"
+        ry="196"
+      />
+
+      <g className="hero-orbit">
+        <ellipse
+          cx="280"
+          cy="232"
+          rx="244"
+          ry="92"
+          stroke="var(--primary)"
+          strokeDasharray="3 10"
+          strokeOpacity="0.2"
+          strokeWidth="1.5"
+        />
+        <circle cx="524" cy="232" r="4.5" fill="var(--primary)" />
+      </g>
+      <g className="hero-orbit-reverse">
+        <ellipse
+          cx="280"
+          cy="232"
+          rx="210"
+          ry="158"
+          stroke="var(--border)"
+          strokeDasharray="2 11"
+          strokeWidth="1.5"
+        />
+        <circle cx="70" cy="232" r="4" fill="var(--primary)" fillOpacity="0.7" />
+      </g>
+
+      <ellipse
+        cx="280"
+        cy="414"
+        fill="var(--foreground)"
+        opacity="0.07"
+        rx="198"
+        ry="30"
+      />
+      <path
+        d="M70 392 280 440 490 392v14L280 454 70 406Z"
+        fill="var(--border)"
+      />
+      <path
+        d="M280 346 490 392 280 438 70 392Z"
+        fill="url(#client-hero-platform)"
         stroke="var(--border)"
-        strokeWidth="2"
+        strokeWidth="1.5"
       />
-      <rect
-        x="113"
-        y="101"
-        width="42"
-        height="42"
-        rx="10"
+      <path
+        d="M280 356 462 392 280 428 98 392Z"
         fill="var(--primary)"
+        opacity="0.06"
       />
-      <path
-        d="M126 122h16m-8-8v16"
-        stroke="var(--primary-foreground)"
-        strokeLinecap="round"
-        strokeWidth="3"
-      />
-      <rect
-        x="170"
-        y="106"
-        width="142"
-        height="10"
-        rx="5"
-        fill="var(--foreground)"
-        opacity=".8"
-      />
-      <rect
-        x="170"
-        y="125"
-        width="94"
-        height="7"
-        rx="3.5"
-        fill="var(--muted-foreground)"
-        opacity=".45"
-      />
-      <rect x="113" y="166" width="334" height="1" fill="var(--border)" />
-      <rect
-        x="113"
-        y="188"
-        width="152"
-        height="112"
-        rx="12"
-        fill="var(--muted)"
-      />
-      <path
-        d="M137 269v-26l22-20 21 14 28-32 31 21"
+      <ellipse
+        cx="280"
+        cy="392"
+        rx="148"
+        ry="32"
         stroke="var(--primary)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="5"
-      />
-      <circle cx="159" cy="223" r="5" fill="var(--primary)" />
-      <circle cx="208" cy="205" r="5" fill="var(--primary)" />
-      <rect
-        x="137"
-        y="281"
-        width="105"
-        height="7"
-        rx="3.5"
-        fill="var(--muted-foreground)"
-        opacity=".35"
-      />
-      <rect
-        x="281"
-        y="188"
-        width="166"
-        height="48"
-        rx="10"
-        fill="var(--muted)"
-      />
-      <circle cx="304" cy="212" r="9" fill="var(--primary)" opacity=".18" />
-      <path
-        d="m300 212 3 3 6-7"
-        stroke="var(--primary)"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeDasharray="6 10"
+        strokeOpacity="0.22"
         strokeWidth="2"
       />
-      <rect
-        x="322"
-        y="204"
-        width="92"
-        height="7"
-        rx="3.5"
-        fill="var(--foreground)"
-        opacity=".65"
-      />
-      <rect
-        x="322"
-        y="217"
-        width="65"
-        height="5"
-        rx="2.5"
-        fill="var(--muted-foreground)"
-        opacity=".35"
-      />
-      <rect
-        x="281"
-        y="250"
-        width="166"
-        height="50"
-        rx="10"
-        fill="var(--muted)"
-      />
-      <circle cx="304" cy="275" r="9" fill="var(--primary)" opacity=".18" />
+
+      <g transform="rotate(-4 280 212)">
+        <g className="hero-float">
+          <rect
+            x="130"
+            y="98"
+            width="330"
+            height="236"
+            rx="26"
+            fill="var(--primary)"
+            opacity="0.18"
+          />
+          <rect
+            x="116"
+            y="82"
+            width="330"
+            height="236"
+            rx="24"
+            fill="url(#client-hero-panel)"
+            filter="url(#client-hero-shadow)"
+            stroke="var(--border)"
+            strokeWidth="1.5"
+          />
+          <g clipPath="url(#client-hero-panel-clip)">
+            <rect
+              x="110"
+              y="40"
+              width="360"
+              height="110"
+              rx="24"
+              fill="url(#client-hero-card-gloss)"
+            />
+            <rect
+              className="hero-sheen"
+              x="140"
+              y="52"
+              width="78"
+              height="300"
+              fill="url(#client-hero-sheen)"
+            />
+          </g>
+
+          <rect
+            x="140"
+            y="106"
+            width="46"
+            height="46"
+            rx="13"
+            fill="url(#client-hero-primary)"
+            filter="url(#client-hero-shadow-sm)"
+          />
+          <path
+            d="M163 119v20m-10-10h20"
+            stroke="var(--primary-foreground)"
+            strokeLinecap="round"
+            strokeWidth="3.5"
+          />
+          <rect
+            x="200"
+            y="116"
+            width="150"
+            height="9"
+            rx="4.5"
+            fill="var(--foreground)"
+            opacity="0.72"
+          />
+          <rect
+            x="200"
+            y="134"
+            width="104"
+            height="6"
+            rx="3"
+            fill="var(--muted-foreground)"
+            opacity="0.42"
+          />
+          <rect
+            x="366"
+            y="114"
+            width="64"
+            height="24"
+            rx="12"
+            fill="var(--card)"
+            stroke="var(--border)"
+          />
+          <circle cx="380" cy="126" r="4" fill="var(--chart-2)" />
+          <rect
+            x="390"
+            y="123"
+            width="28"
+            height="5"
+            rx="2.5"
+            fill="var(--foreground)"
+            opacity="0.6"
+          />
+          <path d="M140 168h282" stroke="var(--border)" />
+
+          <circle cx="188" cy="226" r="46" fill="var(--card)" opacity="0.7" />
+          <circle
+            cx="188"
+            cy="226"
+            r="38"
+            stroke="var(--muted)"
+            strokeWidth="10"
+          />
+          <circle
+            cx="188"
+            cy="226"
+            r="38"
+            stroke="url(#client-hero-primary)"
+            strokeDasharray="178 61"
+            strokeLinecap="round"
+            strokeWidth="10"
+            transform="rotate(-90 188 226)"
+          />
+          <circle cx="188" cy="226" r="25" fill="var(--accent)" />
+          <path
+            d="m178 226 7 7 13-15"
+            stroke="var(--primary)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="3.5"
+          />
+          <circle cx="220" cy="254" r="12" fill="var(--chart-2)" />
+          <path
+            d="m214 254 4 4 8-9"
+            stroke="var(--primary-foreground)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.5"
+          />
+
+          <rect
+            x="248"
+            y="186"
+            width="170"
+            height="112"
+            rx="16"
+            fill="var(--card)"
+            opacity="0.65"
+            stroke="var(--border)"
+            strokeOpacity="0.7"
+          />
+          <path
+            d="M262 214h142M262 238h142M262 262h142"
+            stroke="var(--border)"
+            strokeDasharray="3 5"
+            strokeOpacity="0.7"
+          />
+
+          <g className="hero-bar" style={{ animationDelay: "-0.3s" }}>
+            <rect
+              x="261"
+              y="245"
+              width="20"
+              height="38"
+              rx="6"
+              fill="var(--primary)"
+              opacity="0.16"
+            />
+            <rect
+              x="258"
+              y="242"
+              width="20"
+              height="38"
+              rx="6"
+              fill="url(#client-hero-bar)"
+            />
+            <rect
+              x="262"
+              y="246"
+              width="12"
+              height="4"
+              rx="2"
+              fill="var(--primary-foreground)"
+              opacity="0.55"
+            />
+          </g>
+          <g className="hero-bar" style={{ animationDelay: "-1.1s" }}>
+            <rect
+              x="293"
+              y="225"
+              width="20"
+              height="58"
+              rx="6"
+              fill="var(--primary)"
+              opacity="0.16"
+            />
+            <rect
+              x="290"
+              y="222"
+              width="20"
+              height="58"
+              rx="6"
+              fill="url(#client-hero-bar)"
+            />
+            <rect
+              x="294"
+              y="226"
+              width="12"
+              height="4"
+              rx="2"
+              fill="var(--primary-foreground)"
+              opacity="0.55"
+            />
+          </g>
+          <g className="hero-bar" style={{ animationDelay: "-1.9s" }}>
+            <rect
+              x="325"
+              y="237"
+              width="20"
+              height="46"
+              rx="6"
+              fill="var(--primary)"
+              opacity="0.16"
+            />
+            <rect
+              x="322"
+              y="234"
+              width="20"
+              height="46"
+              rx="6"
+              fill="url(#client-hero-bar)"
+            />
+            <rect
+              x="326"
+              y="238"
+              width="12"
+              height="4"
+              rx="2"
+              fill="var(--primary-foreground)"
+              opacity="0.55"
+            />
+          </g>
+          <g className="hero-bar" style={{ animationDelay: "-2.7s" }}>
+            <rect
+              x="357"
+              y="205"
+              width="20"
+              height="78"
+              rx="6"
+              fill="var(--primary)"
+              opacity="0.16"
+            />
+            <rect
+              x="354"
+              y="202"
+              width="20"
+              height="78"
+              rx="6"
+              fill="url(#client-hero-bar)"
+            />
+            <rect
+              x="358"
+              y="206"
+              width="12"
+              height="4"
+              rx="2"
+              fill="var(--primary-foreground)"
+              opacity="0.55"
+            />
+          </g>
+          <g className="hero-bar" style={{ animationDelay: "-0.7s" }}>
+            <rect
+              x="389"
+              y="219"
+              width="20"
+              height="64"
+              rx="6"
+              fill="var(--primary)"
+              opacity="0.16"
+            />
+            <rect
+              x="386"
+              y="216"
+              width="20"
+              height="64"
+              rx="6"
+              fill="url(#client-hero-bar)"
+            />
+            <rect
+              x="390"
+              y="220"
+              width="12"
+              height="4"
+              rx="2"
+              fill="var(--primary-foreground)"
+              opacity="0.55"
+            />
+          </g>
+          <path
+            className="hero-dash"
+            d="M268 230c18-12 28-4 44-16 18-14 32 0 46-16 14-12 28 2 40-6"
+            stroke="var(--chart-2)"
+            strokeDasharray="4 6"
+            strokeLinecap="round"
+            strokeWidth="2.5"
+          />
+          <circle cx="398" cy="192" r="4" fill="var(--chart-2)" />
+          <path d="M258 281h148" stroke="var(--border)" />
+        </g>
+      </g>
+
       <path
-        d="m300 275 3 3 6-7"
+        className="hero-dash"
+        d="M204 170c30 10 46 16 68 22"
         stroke="var(--primary)"
+        strokeDasharray="5 7"
         strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeOpacity="0.32"
         strokeWidth="2"
       />
-      <rect
-        x="322"
-        y="267"
-        width="91"
-        height="7"
-        rx="3.5"
-        fill="var(--foreground)"
-        opacity=".65"
-      />
-      <rect
-        x="322"
-        y="280"
-        width="72"
-        height="5"
-        rx="2.5"
-        fill="var(--muted-foreground)"
-        opacity=".35"
-      />
-      <rect
-        x="113"
-        y="321"
-        width="334"
-        height="38"
-        rx="9"
-        fill="var(--accent)"
-      />
-      <rect
-        x="132"
-        y="336"
-        width="112"
-        height="7"
-        rx="3.5"
-        fill="var(--primary)"
-        opacity=".65"
-      />
-      <rect
-        x="378"
-        y="331"
-        width="48"
-        height="18"
-        rx="9"
-        fill="var(--primary)"
-      />
-      <circle cx="398" cy="340" r="4" fill="var(--primary-foreground)" />
-      <rect
-        x="343"
-        y="61"
-        width="132"
-        height="56"
-        rx="12"
-        fill="var(--card)"
-        stroke="var(--border)"
+      <path
+        className="hero-dash"
+        d="M382 286c-28-6-42-12-62-20"
+        stroke="var(--primary)"
+        strokeDasharray="5 7"
+        strokeLinecap="round"
+        strokeOpacity="0.32"
         strokeWidth="2"
       />
-      <circle cx="367" cy="89" r="12" fill="var(--primary)" opacity=".16" />
       <path
-        d="m362 89 4 4 7-8"
+        className="hero-dash"
+        d="M448 142c-18 10-28 22-44 34"
         stroke="var(--primary)"
+        strokeDasharray="5 7"
         strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2.5"
+        strokeOpacity="0.26"
+        strokeWidth="2"
       />
-      <rect
-        x="388"
-        y="82"
-        width="68"
-        height="7"
-        rx="3.5"
-        fill="var(--foreground)"
-        opacity=".7"
-      />
-      <rect
-        x="388"
-        y="95"
-        width="48"
-        height="5"
-        rx="2.5"
-        fill="var(--muted-foreground)"
-        opacity=".4"
-      />
+
+      <g transform="translate(38 132) rotate(-5)">
+        <g className="hero-float-soft" style={{ animationDelay: "-1.2s" }}>
+          <rect
+            x="5"
+            y="7"
+            width="156"
+            height="68"
+            rx="17"
+            fill="var(--primary)"
+            opacity="0.16"
+          />
+          <rect
+            width="156"
+            height="68"
+            rx="17"
+            fill="var(--card)"
+            filter="url(#client-hero-shadow-sm)"
+            stroke="var(--border)"
+            strokeWidth="1.5"
+          />
+          <circle cx="32" cy="34" r="15" fill="var(--chart-2)" fillOpacity="0.16" />
+          <path
+            d="m25 34 5 5 9-11"
+            stroke="var(--chart-2)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="3"
+          />
+          <rect
+            x="56"
+            y="24"
+            width="74"
+            height="7"
+            rx="3.5"
+            fill="var(--foreground)"
+            opacity="0.72"
+          />
+          <rect
+            x="56"
+            y="38"
+            width="52"
+            height="5"
+            rx="2.5"
+            fill="var(--muted-foreground)"
+            opacity="0.42"
+          />
+        </g>
+      </g>
+
+      <g transform="translate(438 104) rotate(8)">
+        <g className="hero-float" style={{ animationDelay: "-2.6s" }}>
+          <circle
+            className="hero-ping"
+            r="40"
+            stroke="var(--primary)"
+            strokeWidth="2"
+          />
+          <circle
+            r="34"
+            fill="var(--card)"
+            filter="url(#client-hero-shadow-sm)"
+            stroke="var(--border)"
+            strokeWidth="1.5"
+          />
+          <circle r="24" fill="url(#client-hero-primary)" />
+          <path
+            d="m-10 0 7 7 13-15"
+            stroke="var(--primary-foreground)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="4"
+          />
+        </g>
+      </g>
+
+      <g transform="translate(372 282) rotate(5)">
+        <g className="hero-float-soft" style={{ animationDelay: "-3.4s" }}>
+          <rect
+            x="5"
+            y="7"
+            width="148"
+            height="66"
+            rx="17"
+            fill="var(--primary)"
+            opacity="0.14"
+          />
+          <rect
+            width="148"
+            height="66"
+            rx="17"
+            fill="var(--card)"
+            filter="url(#client-hero-shadow-sm)"
+            stroke="var(--border)"
+            strokeWidth="1.5"
+          />
+          <rect
+            x="16"
+            y="16"
+            width="34"
+            height="34"
+            rx="11"
+            fill="var(--accent)"
+          />
+          <path
+            d="m26 33 5 5 9-11"
+            stroke="var(--primary)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="3"
+          />
+          <rect
+            x="60"
+            y="20"
+            width="66"
+            height="7"
+            rx="3.5"
+            fill="var(--foreground)"
+            opacity="0.7"
+          />
+          <rect
+            x="60"
+            y="34"
+            width="44"
+            height="5"
+            rx="2.5"
+            fill="var(--muted-foreground)"
+            opacity="0.4"
+          />
+          <rect
+            x="16"
+            y="50"
+            width="112"
+            height="5"
+            rx="2.5"
+            fill="var(--muted)"
+          />
+          <rect
+            x="16"
+            y="50"
+            width="74"
+            height="5"
+            rx="2.5"
+            fill="var(--primary)"
+          />
+        </g>
+      </g>
+
+      <g transform="translate(90 300) rotate(-12)">
+        <g className="hero-float" style={{ animationDelay: "-4s" }}>
+          <rect
+            x="-17"
+            y="-17"
+            width="34"
+            height="34"
+            rx="10"
+            fill="url(#client-hero-primary)"
+            filter="url(#client-hero-shadow-sm)"
+          />
+          <path
+            d="M0-7v14M-7 0h14"
+            stroke="var(--primary-foreground)"
+            strokeLinecap="round"
+            strokeWidth="3"
+          />
+        </g>
+      </g>
+
+      <g className="hero-drift" style={{ animationDelay: "-2s" }}>
+        <circle cx="126" cy="116" r="8" fill="var(--chart-2)" fillOpacity="0.75" />
+        <circle cx="482" cy="236" r="6" fill="var(--primary)" fillOpacity="0.5" />
+        <circle cx="332" cy="64" r="7" fill="var(--primary)" fillOpacity="0.35" />
+        <circle cx="68" cy="236" r="4" fill="var(--chart-2)" fillOpacity="0.5" />
+      </g>
     </svg>
   )
 }
